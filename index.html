@@ -151,6 +151,8 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 .hbar{display:grid;grid-template-columns:minmax(0,1fr) 3em;gap:2px 10px;align-items:center;margin:10px 0}.hbar span{font-size:15px}.hbar b{text-align:right;font:600 18px var(--disp);grid-row:1/3;grid-column:2}
 .hbar i{display:block;height:14px;border-radius:7px;background:linear-gradient(90deg,var(--gold),#ff8f4d);min-width:4px}
 .hbar.mint i{background:linear-gradient(90deg,var(--mint),#5aa9ff)}
+.leak{font-size:12px;font-weight:800;color:#2a1d00;background:var(--warn);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.op>span:last-child{grid-column:1/-1}.op .acts2{display:flex;gap:6px}.op button{min-height:38px;padding:4px 12px;font-size:14px}
 .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.op b{font:600 16px var(--disp)}.op .wdl{grid-column:1/-1;height:8px;margin:2px 0 0}.op span{color:var(--mut);font-size:14px}
 .chart{width:100%;display:block}.chart text{font-size:11px;fill:var(--mut)}.chart .gl{stroke:var(--line)}.chart .pl{fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.chart .ar2{fill:url(#cg)}
 @media(max-width:600px){h2{font-size:24px}.ring{width:100px;height:100px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
@@ -172,6 +174,7 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
   <div id="panel">
     <section id="p-today">
       <h2>Today's 15 minutes</h2>
+      <p id="syncmsg" class="muted"></p>
       <div id="todaybody"></div>
     </section>
 
@@ -179,6 +182,7 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
       <h2>Your openings</h2>
       <p id="opdue"></p>
       <div id="opwork"></div>
+      <div id="opmine"></div>
       <div class="chips"><button data-side="all" aria-pressed="true">All</button><button data-side="w" aria-pressed="false">As White</button><button data-side="b" aria-pressed="false">As Black</button></div>
       <div id="booklist"></div>
     </section>
@@ -201,8 +205,7 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
       <div id="rline" class="muted"></div>
       <p id="rmoves"></p>
       <p id="rprep" class="muted"></p>
-      <div class="btns"><button class="pri" id="rcheck">Check the whole game</button><button id="rplay">Play from here</button><button id="rcopy">Copy for Claude</button></div>
-      <p id="rcopymsg" class="muted"></p>
+      <div class="btns"><button class="pri" id="rcheck">Check the whole game</button><button id="rplay">Play from here</button></div>
       <div id="rprog"></div>
       <h3>Load a game</h3>
       <div class="btns"><button id="rlastgame">My last engine game</button></div>
@@ -226,7 +229,7 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
       <div id="insbody"></div>
       <details id="insget" open><summary>Your games</summary>
         <div class="form"><label>Chess.com username <input id="insuser" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
-        <div class="btns"><button class="pri" id="insfetch">Get all my games</button></div>
+        <div class="btns"><button class="pri" id="insfetch">Get or refresh my games</button></div>
         <p id="insmsg" class="muted"></p>
       </details>
     </section>
@@ -250,7 +253,7 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 <footer>
   <details><summary>Backup and moving between phone and laptop</summary>
     <p>Your progress is saved in this browser on this device. To move it, save a backup here and restore it on the other device.</p>
-    <div class="btns"><button id="bexport">Save backup</button><label class="btns" style="margin:0"><button type="button" onclick="document.getElementById('bimport').click()">Restore backup</button><input type="file" id="bimport" accept=".json,application/json" hidden></label><button id="bcopy">Copy progress for Claude</button></div>
+    <div class="btns"><button id="bexport">Save backup</button><label class="btns" style="margin:0"><button type="button" onclick="document.getElementById('bimport').click()">Restore backup</button><input type="file" id="bimport" accept=".json,application/json" hidden></label></div>
     <p id="bmsg2" class="muted"></p>
   </details>
   <details><summary>Sound and vibration</summary>
@@ -2516,7 +2519,7 @@ const PIECE = {k:'\u265A', q:'\u265B', r:'\u265C', b:'\u265D', n:'\u265E', p:'\u
 
 /* ---------- storage ---------- */
 const KEY = 'ibraheem-chess-trainer-v1';
-const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'today', sound:true, vib:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, days:{}, games:{w:0, d:0, l:0}, lastGame:null});
+const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'today', sound:true, vib:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, ccGames:[], puz:{}, dismissed:[], days:{}, games:{w:0, d:0, l:0}, lastGame:null});
 let S = blank(), storageOk = true;
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storageOk = false; }
 S.settings = Object.assign(blank().settings, S.settings);
@@ -2524,7 +2527,7 @@ function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); storageOk 
 function dayStat() { const t = today(); return S.days[t] || (S.days[t] = {drills:0, clean:0, games:0, reviews:0, lessons:0}); }
 function streak() {
   let n = 0, d = today();
-  const active = k => { const x = S.days[k]; return x && (x.drills || x.games || x.reviews || x.lessons); };
+  const active = k => { const x = S.days[k]; return x && (x.drills || x.games || x.reviews || x.lessons || x.puzzles); };
   if (!active(d)) d = addDays(d, -1);
   while (active(d)) { n++; d = addDays(d, -1); }
   return n;
@@ -2544,7 +2547,7 @@ let ALL = [];
 function rebuildLines() { ALL = LINES.map(l => prepLine(l, false)).concat(S.custom.map(l => prepLine(l, true))).filter(l => l.ok && l.sans.length); }
 const active = () => ALL.filter(l => !S.hidden.includes(l.id));
 const prog = id => S.progress[id] || {box:0, due:null, reps:0, miss:0};
-const isDue = l => { const p = S.progress[l.id]; return !p || !p.due || p.due <= today(); };
+const isDue = l => { const p = S.progress[l.id]; if (!p || !p.due || p.due <= today()) return true; const s = LS[l.id]; return !!(s && s.lastLeft && (!p.lastT || p.lastT < s.lastLeft)); };
 
 /* ---------- engine ---------- */
 class Engine {
@@ -2790,6 +2793,8 @@ function showTab(t) {
   if (!TABS.includes(t)) t = 'today';
   if (tab === 'review' && t !== 'review') stopLive();
   if (tab === 'openings' && t !== 'openings') { drill = null; study = null; build = null; drillQueue = []; }
+  if (t !== 'today') PZ = null;
+  if (IG.running && !QUIET_TABS.includes(t)) IG.stop = true;
   board.canMove = () => false; board.onMove = null;
   tab = t; S.settings.lastTab = t; save();
   for (const x of TABS) { $('p-' + x).hidden = x !== t; $('t-' + x).setAttribute('aria-selected', x === t); }
@@ -2804,7 +2809,7 @@ function showTab(t) {
 }
 for (const x of TABS) $('t-' + x).onclick = () => showTab(x);
 
-function xpNow() { let x = 0; for (const k in S.days) { const d = S.days[k]; x += (d.drills || 0) * 10 + (d.clean || 0) * 5 + (d.games || 0) * 20 + (d.reviews || 0) * 5 + (d.lessons || 0) * 15; } return x; }
+function xpNow() { let x = 0; for (const k in S.days) { const d = S.days[k]; x += (d.drills || 0) * 10 + (d.clean || 0) * 5 + (d.games || 0) * 20 + (d.reviews || 0) * 5 + (d.lessons || 0) * 15 + (d.puzzles || 0) * 10; } return x; }
 function levelOf(x) { let n = 1, need = 100, base = 0; while (x >= base + need) { base += need; n++; need = 100 * n; } return {n, into:x - base, need}; }
 function renderStrip() {
   const L = levelOf(xpNow()), st = streak();
@@ -2812,20 +2817,32 @@ function renderStrip() {
     '<span class="chip lvl" title="Training level"><small>Level ' + L.n + '</small><span class="xp"><i style="width:' + Math.round(100 * L.into / L.need) + '%"></i></span></span>';
 }
 /* ---------- today ---------- */
-function todayLesson() { const all = LESSONS.concat(S.customLessons); return all.find(l => !S.lessonsDone[l.id]) || null; }
+function todayLesson() {
+  const all = LESSONS.concat(S.customLessons), w = typeof weakness === 'function' ? weakness() : null;
+  LESSON_WHY = '';
+  if (w) {
+    const ids = (FOCUS[w.top] || []).concat(w.ph === 'end' ? ['l-kp'] : []);
+    for (const id of ids) { const l = all.find(x => x.id === id); if (l && !S.lessonsDone[l.id]) { LESSON_WHY = w.top === 'hung' ? 'Picked because most of your big mistakes leave a piece to be taken.' : w.top === 'tactic' ? 'Picked because you often miss a winning capture or check.' : w.top === 'mate' ? 'Picked because you missed some forced mates.' : 'Picked from your games.'; return l; } }
+  }
+  return all.find(l => !S.lessonsDone[l.id]) || null;
+}
 function renderToday() {
+  if (PZ) return;
   board.canMove = () => false; board.onMove = null; board.arrows = [];
   board.orient = 'w'; clearEval(); board.set(new Chess());
-  const due = active().filter(isDue), ds = dayStat(), les = todayLesson();
+  const due = active().filter(isDue), weakDue = due.filter(l => LS[l.id] && LS[l.id].left).length, ds = dayStat(), les = todayLesson();
+  const pz = duePuzzles(), checked = IG.games.some(g => S.insight[g.id]);
   const step = (done, title, body, btn, act) => '<li class="' + (done ? 'done' : '') + '"><div><b>' + title + '</b><p>' + body + '</p></div>' + (btn ? '<button data-act="' + act + '">' + btn + '</button>' : '') + '</li>';
   $('todaybody').innerHTML = '<ol class="plan">' +
-    step(ds.drills > 0, 'Drill your openings (5 min)', due.length ? due.length + ' line' + (due.length > 1 ? 's are' : ' is') + ' due. You play your side, the trainer plays the other.' : 'Nothing due. Lines you know well come back in a few days.', due.length ? 'Start drills' : '', 'drill') +
-    step(!!ds.lessons, 'One idea (5 min)', les ? esc(les.title) + (les.book ? ' <span class="muted">· ' + esc(les.book) + '</span>' : '') : 'All lessons done. I\'ll add more.', les ? 'Open lesson' : '', 'lesson') +
-    step(ds.games > 0 || ds.reviews > 0, 'Play or review a game (10 min)', 'One game against the engine at level ' + S.settings.level + ', or check one of your Chess.com games for blunders.', 'Play', 'play') +
+    step(ds.drills > 0, 'Drill your openings', due.length ? due.length + ' line' + (due.length > 1 ? 's are' : ' is') + ' due' + (weakDue ? ', starting with ' + weakDue + ' you went wrong in during real games.' : '.') : 'Nothing due. Lines you know well come back in a few days.', due.length ? 'Start' : '', 'drill') +
+    step((ds.puzzles || 0) > 0, 'Puzzles from your games', pz.length ? Math.min(3, pz.length) + ' positions where you went wrong. Find the better move.' : !S.settings.user || !IG.games.length ? 'Add your Chess.com username in Insights to get these.' : checked ? 'All caught up. New ones come from your next games.' : 'They appear once Stockfish has checked a few of your games.', pz.length ? 'Solve' : '', 'puz') +
+    step(!!ds.lessons, 'One idea', les ? esc(les.title) + (les.book ? ' <span class="muted">· ' + esc(les.book) + '</span>' : '') + (LESSON_WHY ? '<br><span class="muted">' + esc(LESSON_WHY) + '</span>' : '') : 'All lessons done. More are coming.', les ? 'Open' : '', 'lesson') +
+    step(ds.games > 0 || ds.reviews > 0, 'Play or review a game', 'One game against the engine at level ' + S.settings.level + ', or look back at one of your Chess.com games.', 'Play', 'play') +
     '</ol>' + (storageOk ? '' : '<p class="warn">This browser isn\'t letting the page save. Your progress will reset when you close it. Use Backup to keep a copy.</p>');
   $('todaybody').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
     const a = b.dataset.act;
     if (a === 'drill') { showTab('openings'); startDueDrills(); }
+    if (a === 'puz') startPuzzles();
     if (a === 'lesson') { showTab('lessons'); openLesson(les.id); }
     if (a === 'play') showTab('play');
   });
@@ -2848,13 +2865,14 @@ function renderBook() {
       const p = prog(l.id), hid = S.hidden.includes(l.id);
       const when = hid ? 'hidden' : !p.due ? 'new' : p.due <= today() ? 'due' : 'in ' + daysBetween(today(), p.due) + 'd';
       h += '<li class="' + (hid ? 'hid' : '') + '"><div><b>' + esc(l.name) + '</b><span class="mv">' + esc(l.sans.map((m, i) => i % 2 ? m : (i / 2 + 1) + '.' + m).join(' ')) + '</span></div>' +
-        '<span class="box" title="Memory level ' + p.box + ' of 6">' + '●'.repeat(p.box) + '<i>' + '●'.repeat(6 - p.box) + '</i></span><span class="when">' + when + '</span>' +
+        (LS[l.id] && LS[l.id].left ? '<span class="leak">left in ' + LS[l.id].left + ' game' + (LS[l.id].left > 1 ? 's' : '') + '</span>' : '') + '<span class="box" title="Memory level ' + p.box + ' of 6">' + '●'.repeat(p.box) + '<i>' + '●'.repeat(6 - p.box) + '</i></span><span class="when">' + when + '</span>' +
         '<span class="acts"><button data-a="drill" data-id="' + l.id + '">Drill</button><button data-a="study" data-id="' + l.id + '">Study</button>' +
         (l.custom ? '<button data-a="del" data-id="' + l.id + '">Delete</button>' : '<button data-a="hide" data-id="' + l.id + '">' + (hid ? 'Show' : 'Hide') + '</button>') + '</span></li>';
     }
     h += '</ul>';
   }
   $('booklist').innerHTML = h;
+  renderPersonalBook();
   $('booklist').querySelectorAll('button').forEach(b => b.onclick = () => {
     const l = ALL.find(x => x.id === b.dataset.id); if (!l) return;
     if (b.dataset.a === 'drill') { drillQueue = []; startDrill(l); }
@@ -2868,7 +2886,8 @@ document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { sideFi
 
 let drillQueue = [];
 function startDueDrills() {
-  drillQueue = active().filter(isDue).sort((a, b) => (prog(a.id).due || '') < (prog(b.id).due || '') ? -1 : 1);
+  const lk = l => (LS[l.id] && LS[l.id].left) || 0;
+  drillQueue = active().filter(isDue).sort((a, b) => lk(b) - lk(a) || ((prog(a.id).due || '') < (prog(b.id).due || '') ? -1 : 1));
   if (drillQueue.length) startDrill(drillQueue.shift());
 }
 function ideaBox(l) { return '<div class="idea"><p><b>Idea.</b> ' + esc(l.idea || '') + '</p><p><b>Your goal.</b> ' + esc(l.goal || '') + '</p>' + (l.watch ? '<p><b>Watch out.</b> ' + esc(l.watch) + '</p>' : '') + '</div>'; }
@@ -2930,7 +2949,7 @@ function drillFinish() {
   const p = Object.assign({box:0, reps:0, miss:0}, S.progress[d.line.id]), clean = d.mistakes === 0;
   p.box = clean ? Math.min(6, p.box + 1) : Math.max(0, p.box - 2);
   p.due = addDays(today(), clean ? INTERVALS[p.box] : 0); p.reps++; if (!clean) p.miss++;
-  p.last = today(); S.progress[d.line.id] = p;
+  p.last = today(); p.lastT = Date.now(); S.progress[d.line.id] = p;
   const ds = dayStat(); ds.drills++; if (clean) ds.clean++;
   if (!clean) drillQueue.push(d.line);
   save();
@@ -2955,9 +2974,10 @@ function studyRender() {
   $('opwork').innerHTML = '<div class="card"><div class="row"><b>' + esc(l.name) + '</b><span class="muted">study</span></div>' +
     '<p class="mvlist">' + l.sans.map((m, i) => '<a data-p="' + (i + 1) + '" class="' + (i + 1 === s.ply ? 'cur' : '') + '">' + esc(i % 2 ? m : (i / 2 + 1) + '.' + m) + '</a>').join(' ') + '</p>' +
     (note ? '<p class="msg">' + esc(note) + '</p>' : '') + ideaBox(l) +
-    '<p class="muted">Step through with the big arrows under the board.</p><div class="btns"><button class="pri" id="sd">Drill it</button><button id="sx">Close</button></div></div>';
+    '<p class="muted">Step through with the big arrows under the board.</p><div class="btns">' + (s.preview ? '<button class="pri" id="spsave">Save this line</button><button id="sx">Discard</button>' : '<button class="pri" id="sd">Drill it</button><button id="sx">Close</button>') + '</div></div>';
   $('opwork').querySelectorAll('[data-p]').forEach(a => a.onclick = () => { s.ply = +a.dataset.p; studyRender(); });
-  $('sd').onclick = () => { drillQueue = []; startDrill(l); };
+  if ($('sd')) $('sd').onclick = () => { drillQueue = []; startDrill(l); };
+  if ($('spsave')) $('spsave').onclick = savePreview;
   $('sx').onclick = stopOpenings;
 }
 
@@ -3220,14 +3240,6 @@ $('rcheck').onclick = async () => {
   $('rprog').querySelectorAll('[data-p]').forEach(a => a.onclick = () => { R.ply = +a.dataset.p; reviewRender(); });
   reviewRender();
 };
-$('rcopy').onclick = () => {
-  if (!R.sans.length && !R.start) return;
-  let t = 'Chess trainer: please go through this game with me.\nI played ' + (R.me === 'w' ? 'White' : 'Black') + '.\n' + (R.start ? 'Start FEN: ' + R.start + '\n' : '') + 'Moves: ' + R.sans.map((m, i) => i % 2 ? m : (i / 2 + 1) + '.' + m).join(' ') + '\n';
-  if (R.found) t += 'Engine flags: ' + (R.found.map(f => moveLabel(f.i, R.sans[f.i]) + f.m.sym + ' (better ' + f.bestSan + ')').join(', ') || 'none') + '\n';
-  t += 'Position now (move ' + R.ply + '): ' + rChess(R.ply).c.fen() + '\n';
-  if (R.url) t += 'Game: ' + R.url + '\n';
-  copyText(t, $('rcopymsg'));
-};
 $('rplay').onclick = () => {
   const c = rChess(R.ply).c; if (c.game_over()) return;
   Object.assign(playG, {chess:new Chess(c.fen()), start:c.fen(), me:c.turn(), over:false, thinking:false, recorded:false, level:S.settings.level, result:''});
@@ -3243,7 +3255,8 @@ $('ccfetch').onclick = async () => {
   S.settings.user = u; save();
   $('ccmsg').textContent = 'Fetching your games...'; $('cclist').innerHTML = '';
   try {
-    CC = (await fetchGames(u, 2)).slice(0, 60);
+    await syncGames(u, false);
+    CC = IG.games.slice(0, 60);
     if (!CC.length) { $('ccmsg').textContent = 'No games found for ' + u + '.'; return; }
     $('ccmsg').textContent = CC.length + ' recent games loaded.';
     ccRender();
@@ -3271,13 +3284,6 @@ function ccReport() {
     rows.map(([k, a]) => '<tr><td>' + esc(k) + '</td><td>' + a.w + '-' + a.d + '-' + a.l + '</td><td>' + a.you + '</td></tr>').join('') + '</tbody></table>' +
     (leaks.length ? '<h4>Where you left your prep</h4><ul class="found">' + leaks.slice(0, 12).map((x, j) => '<li><a data-l="' + j + '">' + esc(prepText(x.ps)) + ' <span class="muted">vs ' + esc(x.g.opp) + '</span></a></li>').join('') + '</ul>' : '<p>You never left your own lines in these games. Nice.</p>');
   $('ccreport').querySelectorAll('[data-l]').forEach(a => a.onclick = () => { const x = leaks[+a.dataset.l]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp, url:x.g.url, ply:x.ps.ply}); board.orient = R.me; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
-  $('ccreport').insertAdjacentHTML('beforeend', '<div class="btns"><button id="cccopy">Copy report for Claude</button></div><p id="cccopymsg" class="muted"></p>');
-  $('cccopy').onclick = () => {
-    const t = 'My Chess.com opening report (' + CC.length + ' recent games, ' + today() + '):\n' + rows.map(([k, a]) => k + ': ' + a.w + '-' + a.d + '-' + a.l + ', I left prep ' + a.you + 'x, opponent left prep ' + a.opp + 'x').join('\n') +
-      '\nWhere I left my prep:\n' + (leaks.map(x => prepText(x.ps) + ' [' + {w:'won', d:'draw', l:'lost'}[x.g.res] + ']').join('\n') || 'none') +
-      '\nFirst 12 moves of each game:\n' + CC.slice(0, 40).map(g => (g.me === 'w' ? 'W ' : 'B ') + g.res + ' ' + g.sans.slice(0, 12).map((m, i) => i % 2 ? m : (i / 2 + 1) + '.' + m).join(' ')).join('\n');
-    copyText(t, $('cccopymsg'));
-  };
 }
 
 /* ---------- lessons ---------- */
@@ -3343,11 +3349,6 @@ $('bimport').onchange = async e => {
     S = Object.assign(blank(), d); S.settings = Object.assign(blank().settings, S.settings); save(); rebuildLines(); $('bmsg2').textContent = 'Restored. Your lines, lessons and progress are back.'; showTab(tab);
   } catch (err) { $('bmsg2').textContent = 'That file isn\'t a trainer backup.'; }
   e.target.value = '';
-};
-$('bcopy').onclick = () => {
-  const due = active().filter(isDue).length, weak = active().filter(l => prog(l.id).miss > 0).sort((a, b) => prog(b.id).miss - prog(a.id).miss).slice(0, 5);
-  const t = 'Chess trainer progress (' + today() + '): streak ' + streak() + ' days, ' + active().filter(l => prog(l.id).box >= 3).length + '/' + active().length + ' lines learned, ' + due + ' due. Engine games ' + S.games.w + '-' + S.games.d + '-' + S.games.l + '. Lessons done: ' + Object.keys(S.lessonsDone).length + '.\nLines I miss most: ' + (weak.map(l => l.name + ' (' + prog(l.id).miss + ' misses)').join('; ') || 'none') + '\nMy own lines: ' + (S.custom.map(l => l.name + ': ' + l.moves).join('; ') || 'none');
-  copyText(t, $('bmsg2'));
 };
 
 /* ---------- Chess.com fetch (shared by Review and Insights) ---------- */
@@ -3531,12 +3532,10 @@ function renderInsights() {
   h += '<details class="card"><summary>All the numbers</summary><table class="stack"><thead><tr><th>Month</th><th>Games</th><th>Score</th><th>Rating at end</th><th>Accuracy</th><th>Blunders a game</th></tr></thead><tbody>' +
     months.map(([m, gs]) => { const a = anAgg(gs), rr = gs.find(g => g.rated); return '<tr><td>' + m + '</td><td>' + gs.length + '</td><td>' + score(rec(gs)) + '</td><td>' + (IG.tc && rr ? rr.myR : '-') + '</td><td>' + (a && a.acc !== null ? a.acc + '%' : '-') + '</td><td>' + (a ? a.bl : '-') + '</td></tr>'; }).join('') + '</tbody></table>' +
     '<table class="stack"><tbody><tr><td>As White</td><td>' + recTxt(cw) + ', score ' + score(cw) + '</td></tr><tr><td>As Black</td><td>' + recTxt(cb) + ', score ' + score(cb) + '</td></tr><tr><td>Your wins came by</td><td>' + ends('w') + '</td></tr><tr><td>Your losses came by</td><td>' + ends('l') + '</td></tr></tbody></table></details>';
-  h += '<div class="btns"><button class="pri" id="inscopy">Copy insights for Claude</button></div><p id="inscopymsg" class="muted"></p>';
   el.innerHTML = h;
   el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { IG.tc = b.dataset.tc; IG.fi = 0; renderInsights(); });
   el.querySelectorAll('[data-ex]').forEach(a => a.onclick = () => { const x = IG.ex[+a.dataset.ex]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp + ', ' + dstr(x.g.date), url:x.g.url, ply:x.e.ply}); showTab('review'); });
   $('insgo').onclick = runInsights; $('insstop').onclick = () => { IG.stop = true; };
-  $('inscopy').onclick = () => copyText(insightsText(), $('inscopymsg'));
   if ($('inschart')) drawChart(rated);
   IG.find = findings(list); coachShow();
 }
@@ -3599,23 +3598,219 @@ function insightsText() {
 $('insfetch').onclick = async () => {
   const u = $('insuser').value.trim().toLowerCase();
   if (!/^[a-z0-9_-]{3,25}$/.test(u)) { $('insmsg').textContent = 'Type your Chess.com username first.'; return; }
-  S.settings.user = u; save(); IG.user = u;
-  $('insmsg').textContent = 'Fetching your games...';
+  S.settings.user = u; save();
+  $('insmsg').textContent = 'Getting your games...';
   try {
-    IG.games = await fetchGames(u, 0, (i, n) => { $('insmsg').textContent = 'Fetching month ' + (i + 1) + ' of ' + n + '...'; });
-    const top = [...groupBy(IG.games, g => g.tc).entries()].sort((a, b) => b[1].length - a[1].length)[0];
-    IG.tc = top ? top[0] : '';
-    $('insmsg').textContent = IG.games.length + ' games loaded.';
-    renderInsights();
+    const n = await syncGames(u, true, (i, m) => { $('insmsg').textContent = 'Getting month ' + (i + 1) + ' of ' + m + '...'; });
+    $('insmsg').textContent = IG.games.length + ' games saved on this phone' + (n ? ', ' + n + ' new.' : '.');
+    IG.fi = 0; renderInsights(); autoCheck();
   } catch (e) { $('insmsg').textContent = 'I couldn\'t reach Chess.com. Check the internet connection and the username.'; }
 };
+
+/* ---------- personal: stored games, auto sync, weak lines, new lines, puzzles ---------- */
+if (!Array.isArray(S.ccGames)) S.ccGames = [];
+if (!S.puz) S.puz = {};
+if (!S.dismissed) S.dismissed = [];
+const packG = g => ({id:g.id, me:g.me, res:g.res, how:g.how, opp:g.opp, oppR:g.oppR, myR:g.myR, tc:g.tc, rated:g.rated, d:+g.date, sans:g.sans.join(' '), url:g.url, fam:g.fam, eco:g.eco});
+const unpackG = g => Object.assign({}, g, {date:new Date(g.d), sans:String(g.sans || '').split(' ').filter(Boolean)});
+let LS = {};
+function topTc() { const t = [...groupBy(IG.games, g => g.tc).entries()].sort((a, b) => b[1].length - a[1].length)[0]; return t ? t[0] : ''; }
+function loadStoredGames() {
+  IG.games = S.ccGames.map(unpackG).filter(g => g.sans.length).sort((a, b) => b.date - a.date);
+  if (IG.tc && !IG.games.some(g => g.tc === IG.tc)) IG.tc = '';
+  if (!IG.tc && IG.games.length) IG.tc = topTc();
+  LS = lineStats();
+}
+async function syncGames(u, full, onProg) {
+  const a = await (await fetch('https://api.chess.com/pub/player/' + u + '/games/archives')).json();
+  let urls = (a.archives || []).filter(x => typeof x === 'string' && x.startsWith('https://api.chess.com/'));
+  if (S.ccUser !== u) S.ccGames = [];
+  if (S.ccGames.length && !full) urls = urls.slice(-2);
+  const have = new Set(S.ccGames.map(g => g.id)); let added = 0;
+  for (let i = 0; i < urls.length; i++) {
+    if (onProg) onProg(i, urls.length);
+    const g = await (await fetch(urls[i])).json();
+    for (const x of (g.games || [])) { const p = parseCC(x, u); if (p && !have.has(p.id)) { S.ccGames.push(packG(p)); have.add(p.id); added++; } }
+    await new Promise(r => setTimeout(r, 0));
+  }
+  S.ccGames.sort((x, y) => y.d - x.d); if (S.ccGames.length > 400) S.ccGames.length = 400;
+  S.ccUser = u; S.ccSynced = Date.now(); save(); loadStoredGames();
+  return added;
+}
+function setSync(t) { const e = $('syncmsg'); if (e) e.textContent = t; }
+function refreshViews() {
+  if (tab === 'today' && !PZ) renderToday();
+  if (tab === 'insights' && !IG.running) renderInsights();
+  if (tab === 'openings' && !drill && !study && !build) renderBook();
+  renderStrip();
+}
+async function autoSync() {
+  const u = S.settings.user;
+  if (!u || !navigator.onLine) { autoCheck(); return; }
+  if (!S.ccSynced || Date.now() - S.ccSynced > 10 * 60e3) {
+    try {
+      setSync('Getting your new Chess.com games...');
+      const n = await syncGames(u, !S.ccGames.length, (i, m) => { if (m > 2) setSync('Getting your Chess.com games: month ' + (i + 1) + ' of ' + m + '...'); });
+      setSync(n ? n + ' new game' + (n > 1 ? 's' : '') + ' added.' : 'Your games are up to date.');
+      refreshViews();
+    } catch (e) { setSync('Couldn\'t reach Chess.com just now. Your saved games still work.'); }
+  }
+  autoCheck();
+}
+const QUIET_TABS = ['today', 'insights', 'lessons'];
+async function autoCheck() {
+  if (!engine || IG.running) return;
+  try { await engine.ready; } catch (e) { return; }
+  const todo = IG.games.filter(g => !IG.tc || g.tc === IG.tc).slice(0, 20).filter(g => !S.insight[g.id]).slice(0, 5);
+  if (!todo.length) return;
+  IG.running = true; IG.stop = false; let done = 0;
+  for (const g of todo) {
+    if (!QUIET_TABS.includes(tab) || PZ) break;
+    setSync('Checking your newest games with Stockfish: ' + (done + 1) + ' of ' + todo.length + '...');
+    const a = await analyseGame(g);
+    if (!a) break;
+    S.insight[g.id] = a; done++; save();
+  }
+  IG.running = false; IG.stop = false;
+  setSync(done ? done + ' new game' + (done > 1 ? 's' : '') + ' checked by Stockfish.' : '');
+  if (done) { LS = lineStats(); refreshViews(); }
+}
+
+/* lines you leave in real games */
+function lineStats() {
+  const m = {};
+  for (const g of IG.games) {
+    const ps = prepStatus(g.sans, g.me); if (!ps || ps.ply < 2) continue;
+    const s = m[ps.line.id] = m[ps.line.id] || {left:0, lost:0, games:0, lastLeft:0, leaks:[]};
+    s.games++; if (g.res === 'l') s.lost++;
+    if (ps.kind === 'you') { s.left++; s.lastLeft = Math.max(s.lastLeft, +g.date); if (s.leaks.length < 5) s.leaks.push({g, ps}); }
+  }
+  return m;
+}
+function weakLines() { return active().filter(l => LS[l.id] && LS[l.id].left).sort((a, b) => LS[b.id].left - LS[a.id].left); }
+
+/* opponent moves your lines don't cover */
+function suggestions() {
+  const cnt = new Map();
+  for (const g of IG.games) {
+    const ps = prepStatus(g.sans, g.me);
+    if (!ps || ps.kind !== 'opp' || (g.me === 'w' && ps.ply < 1)) continue;
+    const prefix = g.sans.slice(0, ps.ply + 1), key = g.me + '|' + prefix.join(' ');
+    if (S.dismissed.includes(key)) continue;
+    const c = cnt.get(key) || {key, me:g.me, prefix, n:0, w:0, d:0, l:0, from:ps.ply >= 1 ? ps.line : null};
+    c.n++; c[g.res]++; cnt.set(key, c);
+  }
+  return [...cnt.values()].filter(c => c.n >= 2).sort((a, b) => b.n - a.n).slice(0, 4);
+}
+const sanLine = sans => sans.map((m, i) => i % 2 ? m : (i / 2 + 1) + '.' + m).join(' ');
+async function buildSuggested(c, onStep) {
+  const ch = new Chess(); for (const m of c.prefix) ch.move(m, {sloppy:true});
+  const target = Math.max(c.prefix.length + 8, 14);
+  while (ch.history().length < target && !ch.game_over()) {
+    const r = await engine.analyse(ch.fen(), {depth:14});
+    if (!r || !r.best || r.best === '(none)') break;
+    ch.move({from:r.best.slice(0, 2), to:r.best.slice(2, 4), promotion:r.best[4] || 'q'});
+    if (onStep) onStep(ch.history().length, target);
+  }
+  return ch.history();
+}
+function renderPersonalBook() {
+  const el = $('opmine'); if (!el) return;
+  if (!IG.games.length) { el.innerHTML = '<div class="card"><b>From your games</b><p class="muted">Add your Chess.com username in Insights and this fills in by itself: the lines you go wrong in and new lines for what your opponents really play.</p></div>'; return; }
+  const weak = weakLines().slice(0, 3), sug = suggestions();
+  if (!weak.length && !sug.length) { el.innerHTML = '<div class="card"><b>From your games</b><p class="muted">Nothing to fix yet. You stayed in your lines in your recent games.</p></div>'; return; }
+  let h = '<div class="card"><b>From your games</b>';
+  if (weak.length) h += '<h4>Lines you went wrong in</h4>' + weak.map(l => { const s = LS[l.id], x = s.leaks[0]; return '<div class="op"><b>' + esc(l.name) + '</b><button data-dw="' + l.id + '">Drill</button><span>You left it in ' + s.left + ' game' + (s.left > 1 ? 's' : '') + '. Last time: ' + esc(moveLabel(x.ps.ply, x.ps.played)) + ' instead of ' + esc(moveLabel(x.ps.ply, x.ps.book)) + '.</span></div>'; }).join('');
+  if (sug.length) h += '<h4>Moves your opponents play that your lines skip</h4>' + sug.map((c, i) => '<div class="op"><b>' + esc(moveLabel(c.prefix.length - 1, c.prefix[c.prefix.length - 1])) + (c.from ? ' against your ' + esc(c.from.name) : '') + '</b><span class="acts2"><button class="pri" data-sb="' + i + '">Build a line</button><button data-sx="' + i + '">Skip</button></span><span>' + c.n + ' games as ' + (c.me === 'w' ? 'White' : 'Black') + ': ' + c.w + ' won, ' + c.d + ' drawn, ' + c.l + ' lost.</span></div>').join('');
+  h += '<p class="muted" id="sugmsg"></p></div>';
+  el.innerHTML = h;
+  el.querySelectorAll('[data-dw]').forEach(b => b.onclick = () => { const l = ALL.find(x => x.id === b.dataset.dw); if (l) { drillQueue = []; startDrill(l); window.scrollTo({top:0, behavior:'smooth'}); } });
+  el.querySelectorAll('[data-sx]').forEach(b => b.onclick = () => { S.dismissed.push(sug[+b.dataset.sx].key); save(); renderPersonalBook(); });
+  el.querySelectorAll('[data-sb]').forEach(b => b.onclick = async () => {
+    const c = sug[+b.dataset.sb]; if (!engine) return;
+    el.querySelectorAll('button').forEach(x => x.disabled = true);
+    const sans = await buildSuggested(c, (n, t) => { $('sugmsg').textContent = 'Stockfish is building the line: move ' + n + ' of ' + t + '...'; });
+    const last = moveLabel(c.prefix.length - 1, c.prefix[c.prefix.length - 1]);
+    const raw = {id:'g-' + Date.now(), side:c.me, group:(c.me === 'w' ? 'White' : 'Black') + ': built from your games',
+      name:(c.from ? c.from.name : 'Your games') + ' vs ' + last, moves:sanLine(sans),
+      idea:'Your opponents played ' + last + ' here in ' + c.n + ' of your games (' + c.w + ' won, ' + c.d + ' drawn, ' + c.l + ' lost). Stockfish picked the best moves for both sides after that.',
+      goal:c.from ? c.from.goal : 'Develop, castle, and fight for the centre.', watch:'', notes:{}};
+    const line = prepLine(raw, true);
+    startStudy(line); study.preview = {raw, key:c.key}; study.ply = c.prefix.length; studyRender();
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+}
+function savePreview() {
+  const pv = study && study.preview; if (!pv) return;
+  S.custom.push(pv.raw); S.dismissed.push(pv.key); save(); rebuildLines(); LS = lineStats();
+  stopOpenings();
+}
+
+/* puzzles from your own mistakes */
+let PZ = null;
+function allPuzzles() {
+  const out = [];
+  for (const g of IG.games) { const a = S.insight[g.id]; if (!a) continue; for (const e of a.ex) if (e.k !== 'inn' && e.best) out.push({id:g.id + '#' + e.ply, g, e}); }
+  return out;
+}
+function duePuzzles() { return allPuzzles().filter(p => { const s = S.puz[p.id]; return !s || s.due <= today(); }); }
+function startPuzzles() {
+  const list = duePuzzles().slice(0, 3);
+  if (!list.length) return;
+  PZ = {list, i:0}; puzShow();
+}
+function puzShow() {
+  const p = PZ.list[PZ.i], c = new Chess(); let last = null;
+  for (let i = 0; i < p.e.ply; i++) last = c.move(p.g.sans[i], {sloppy:true});
+  Object.assign(PZ, {p, chess:c, tries:0, solved:false, failed:false});
+  board.orient = p.g.me; board.arrows = []; clearEval();
+  board.canMove = col => PZ && !PZ.solved && col === p.g.me; board.onMove = puzMove;
+  board.noAnim = true; board.set(c, last);
+  puzRender('Find a better move. In your game against ' + p.g.opp + ' on ' + dstr(p.g.date) + ' you played ' + moveLabel(p.e.ply, p.e.san) + ' here.');
+}
+function puzRender(msg) {
+  const n = PZ.list.length;
+  $('todaybody').innerHTML = '<div class="card"><div class="row"><b>Puzzle ' + (PZ.i + 1) + ' of ' + n + ': ' + (PZ.p.g.me === 'w' ? 'White' : 'Black') + ' to move</b><span class="muted">from your games</span></div><div class="bar"><i style="width:' + 100 * (PZ.i + (PZ.solved ? 1 : 0)) / n + '%"></i></div>' +
+    '<p class="msg">' + msg + '</p><div class="btns">' + (PZ.solved ? (PZ.i + 1 < n ? '<button class="pri" id="pznext">Next puzzle</button>' : '<button class="pri" id="pzdone">Done</button>') + '<button id="pzgame">See the game</button>' : '<button id="pzhint">Show me</button><button id="pzquit">Back to today</button>') + '</div></div>';
+  const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
+  on('pznext', () => { PZ.i++; puzShow(); });
+  on('pzdone', () => { PZ = null; renderToday(); });
+  on('pzquit', () => { PZ = null; renderToday(); });
+  on('pzhint', () => { PZ.failed = true; const m = new Chess(PZ.chess.fen()).move(PZ.p.e.best, {sloppy:true}); if (m) { board.arrows = [{from:m.from, to:m.to, cls:'good'}]; board.render(); } });
+  on('pzgame', () => { const p = PZ.p; PZ = null; loadReview(p.g.sans, null, {me:p.g.me, title:'vs ' + p.g.opp + ', ' + dstr(p.g.date), url:p.g.url, ply:p.e.ply}); showTab('review'); });
+}
+function puzMove(m) {
+  const c = new Chess(PZ.chess.fen()), got = c.move(m); if (!got) return;
+  const p = PZ.p;
+  if (got.san === p.e.best || c.in_checkmate()) {
+    PZ.chess.move(m); PZ.solved = true; board.arrows = []; board.set(PZ.chess, got); fx(got, PZ.chess);
+    const s = Object.assign({box:0}, S.puz[p.id]), clean = !PZ.failed && PZ.tries === 0;
+    s.box = clean ? Math.min(6, s.box + 1) : 0; s.due = addDays(today(), clean ? INTERVALS[Math.max(1, s.box)] : 1); S.puz[p.id] = s;
+    dayStat().puzzles = (dayStat().puzzles || 0) + 1; save();
+    puzRender('<span class="ok">' + esc(got.san) + ' is right.</span> ' + (clean ? 'First try.' : 'You\'ll see this one again tomorrow.') + ' Your game move ' + esc(p.e.san) + ' was ' + {hung:'leaving a piece to be taken', tactic:'missing a winning capture or check', mate:'missing a forced mate', other:'a slip'}[p.e.type] + '.');
+  } else {
+    PZ.tries++; PZ.failed = true; fxWrong(); board.doFlash(m.to, 'wrong');
+    if (PZ.tries >= 2) { const b = new Chess(PZ.chess.fen()).move(p.e.best, {sloppy:true}); if (b) { board.arrows = [{from:b.from, to:b.to, cls:'good'}]; board.render(); } }
+    puzRender('<span class="bad">' + esc(got.san) + ' isn\'t it.</span> ' + (PZ.tries >= 2 ? 'The arrow shows the move.' : 'Look at every check and capture first.'));
+  }
+}
+
+/* lesson picked from your weak spot */
+const FOCUS = {hung:['l-blunder-check', 'l-count'], tactic:['l-cct', 'l-tal'], mate:['l-tal', 'l-cct'], other:['l-principles']};
+let LESSON_WHY = '';
+function weakness() {
+  const an = anAgg(IG.games.filter(g => !IG.tc || g.tc === IG.tc)); if (!an) return null;
+  const t = an.types; if (!(t.hung + t.tactic + t.mate + t.other)) return null;
+  return {top:Object.keys(TYPE).sort((a, b) => t[b] - t[a])[0], ph:['op', 'mid', 'end'].sort((a, b) => an.ph[b] - an.ph[a])[0]};
+}
 
 
 /* ---------- start ---------- */
 rebuildLines();
+loadStoredGames();
 renderStrip();
 showTab(S.settings.lastTab || 'today');
-setTimeout(() => { engine = new Engine(); }, 50);
+setTimeout(() => { engine = new Engine(); setTimeout(autoSync, 1500); }, 50);
 }
 
 </script>
