@@ -155,6 +155,32 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 .op>span:last-child{grid-column:1/-1}.op .acts2{display:flex;gap:6px}.op button{min-height:38px;padding:4px 12px;font-size:14px}
 .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.op b{font:600 16px var(--disp)}.op .wdl{grid-column:1/-1;height:8px;margin:2px 0 0}.op span{color:var(--mut);font-size:14px}
 .chart{width:100%;display:block}.chart text{font-size:11px;fill:var(--mut)}.chart .gl{stroke:var(--line)}.chart .pl{fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.chart .ar2{fill:url(#cg)}
+/* review */
+.alien.sm{width:44px;height:50px;flex:none;animation:none;cursor:default}
+.rcoach{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
+.rcoach p{margin:6px 0;font:600 16px/1.35 var(--disp)}.rcoach>div{flex:1}.rcoach .btns{margin:6px 0 0}
+.mbadge{display:inline-block;border-radius:999px;padding:3px 10px;color:#16112e;font:700 14px var(--disp)}
+.rbusy{display:flex;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:10px 14px}.rbusy>div{flex:1;display:grid}
+.rgraph{width:100%;display:block;border-radius:10px;margin:8px 0;cursor:pointer}.rgraph:empty{display:none}
+.rsum .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin-bottom:8px}.rsum .vs b{display:block;font:600 34px/1 var(--disp)}
+.crow{display:grid;grid-template-columns:3em 1fr 3em;text-align:center;padding:5px 0;border-top:1px solid var(--line);font:600 16px var(--disp)}
+.crow .cl{display:flex;gap:8px;align-items:center;justify-content:center;color:var(--mut);font-weight:500}.crow .cl i{width:12px;height:12px;border-radius:50%}
+.kcard{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:var(--card);margin:8px 0;padding:12px;font:500 15px/1.35 Nunito,system-ui,sans-serif;box-shadow:0 3px 0 #191433}
+#rmoves a.cI{color:#e8d36a}#rmoves a.cM{color:#ffb057}#rmoves a.cX{color:#ff6b6b;font-weight:800}#rmoves a.cB{color:#bdf0d0}
+#rmoves a.cur{color:#2a1d00}
+/* insights extras */
+.skills{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center}
+@media(max-width:600px){.skills{grid-template-columns:minmax(0,1fr)}.radar{max-width:260px;margin:auto}}
+.radar{width:100%;display:block}.radar text{font:600 11px var(--disp);fill:var(--mut)}
+.skill{display:grid;grid-template-columns:2.2em minmax(0,1fr) 2.6em;gap:8px;align-items:center;margin:7px 0}
+.grade{display:grid;place-items:center;width:2em;height:2em;border-radius:10px;font:700 16px var(--disp);color:#16112e}
+.skill .bar{margin:2px 0 0}.skill small{color:var(--mut);font-size:12px;display:block}.skill b{font:600 16px var(--disp)}.skill em{font:600 18px var(--disp);font-style:normal;text-align:right}
+.fix{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:var(--card2);border-radius:16px;padding:12px 14px;margin:10px 0}
+.fix .big{grid-row:1/4;font:600 34px/1 var(--disp);color:var(--gold);min-width:2ch;text-align:center}.fix b{font:600 17px var(--disp)}.fix p{margin:0;color:var(--mut);font-size:14px}.fix button{justify-self:start;min-height:38px;padding:4px 14px;font-size:14px;margin-top:6px}
+.trend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.trend div{background:var(--card2);border-radius:14px;padding:10px}.trend b{display:block;font:600 22px var(--disp)}.trend span{font-size:13px;color:var(--mut)}.up{color:var(--good)}.down{color:var(--bad)}
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.badge{background:var(--card2);border-radius:16px;padding:12px;text-align:center}.badge svg{width:46px;height:46px}.badge b{display:block;font:600 15px var(--disp);margin-top:4px}.badge span{font-size:12px;color:var(--mut)}
+.quest{background:linear-gradient(135deg,#3a2e7a,#26204a);border:1px solid #5a4bb0;border-radius:20px;padding:16px;margin:12px 0}.quest b{font:600 19px var(--disp)}.quest.done{border-color:var(--gold)}
 @media(max-width:600px){h2{font-size:24px}.ring{width:100px;height:100px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
@@ -201,19 +227,22 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 
     <section id="p-review" hidden>
       <h2 id="rtitle">No game loaded yet</h2>
-      <label class="toggle"><input type="checkbox" id="rlive" checked> Live engine</label>
-      <div id="rline" class="muted"></div>
+      <div id="rcoachbox"></div>
+      <div id="rprog"></div>
+      <svg id="rgraph" class="rgraph" height="80" role="img" aria-label="Who was winning through the game. Tap to jump to a move."></svg>
+      <div id="rsum"></div>
+      <div id="rkeys"></div>
       <p id="rmoves"></p>
       <p id="rprep" class="muted"></p>
-      <div class="btns"><button class="pri" id="rcheck">Check the whole game</button><button id="rplay">Play from here</button></div>
-      <div id="rprog"></div>
+      <div class="btns"><button id="rplay">Play from here</button><label class="toggle"><input type="checkbox" id="rlive"> Live engine</label></div>
+      <div id="rline" class="muted"></div>
       <h3>Load a game</h3>
       <div class="btns"><button id="rlastgame">My last engine game</button></div>
       <div class="card">
         <b>Your Chess.com games</b>
-        <p class="muted">Needs internet. Uses your public game archive, so no password.</p>
+        <p class="muted">Tap a game to review it. New games come in by themselves when you're online.</p>
         <div class="form"><label>Chess.com username <input id="ccuser" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div>
-        <div class="btns"><button class="pri" id="ccfetch">Get my recent games</button></div>
+        <div class="btns"><button class="pri" id="ccfetch">Refresh my games</button></div>
         <p id="ccmsg" class="muted"></p>
         <div id="cclist"></div>
       </div>
@@ -2809,7 +2838,7 @@ function showTab(t) {
 }
 for (const x of TABS) $('t-' + x).onclick = () => showTab(x);
 
-function xpNow() { let x = 0; for (const k in S.days) { const d = S.days[k]; x += (d.drills || 0) * 10 + (d.clean || 0) * 5 + (d.games || 0) * 20 + (d.reviews || 0) * 5 + (d.lessons || 0) * 15 + (d.puzzles || 0) * 10; } return x; }
+function xpNow() { let x = 0; for (const k in S.days) { const d = S.days[k]; x += (d.drills || 0) * 10 + (d.clean || 0) * 5 + (d.games || 0) * 20 + (d.reviews || 0) * 5 + (d.lessons || 0) * 15 + (d.puzzles || 0) * 10; } return x + 100 * Object.keys(S.quests || {}).length; }
 function levelOf(x) { let n = 1, need = 100, base = 0; while (x >= base + need) { base += need; n++; need = 100 * n; } return {n, into:x - base, need}; }
 function renderStrip() {
   const L = levelOf(xpNow()), st = streak();
@@ -3141,30 +3170,150 @@ function playRender() {
   $('pmoves').innerHTML = h.map((m, i) => (i % 2 ? '' : '<b>' + (i / 2 + 1) + '.</b>') + esc(m)).join(' ');
 }
 
+/* ---------- move checking shared by Review, Insights and puzzles ---------- */
+const CLS = {B:{n:'Best', c:'#5fd38d', sym:''}, G:{n:'Good', c:'#9fd8b6', sym:''}, I:{n:'Inaccuracy', c:'#e8d36a', sym:'?!'}, M:{n:'Mistake', c:'#ffb057', sym:'?'}, X:{n:'Blunder', c:'#ff6b6b', sym:'??'}};
+const PN = {p:'pawn', n:'knight', b:'bishop', r:'rook', q:'queen', k:'king'};
+const winP = cp => { const v = Math.max(-1500, Math.min(1500, cp)); return 50 + 50 * (2 / (1 + Math.exp(-0.00368208 * v)) - 1); };
+async function evalLine(sans, startFen, opt) {
+  const c = startFen ? new Chess(startFen) : new Chess(), fens = [c.fen()];
+  for (const m of sans) { if (!c.move(m, {sloppy:true})) break; fens.push(c.fen()); }
+  const ev = [], best = [];
+  for (let i = 0; i < fens.length; i++) {
+    if (opt.stop && opt.stop()) return null;
+    const p = new Chess(fens[i]);
+    if (p.in_checkmate()) { ev[i] = p.turn() === 'w' ? -10000 : 10000; continue; }
+    if (p.game_over()) { ev[i] = 0; continue; }
+    const r = await engine.analyse(fens[i], {depth:opt.depth || 10});
+    if (!r) return null;
+    ev[i] = r.lines[0] ? r.lines[0].cp : 0; best[i] = r.best;
+    if (opt.onProg) opt.onProg(i + 1, fens.length);
+  }
+  return {fens, ev, best};
+}
+function whyMove(fens, i, bu, ru, before, after) {
+  const bestM = bu ? new Chess(fens[i]).move({from:bu.slice(0, 2), to:bu.slice(2, 4), promotion:bu[4] || 'q'}) : null;
+  const replyM = ru && ru !== '(none)' && fens[i + 1] ? new Chess(fens[i + 1]).move({from:ru.slice(0, 2), to:ru.slice(2, 4), promotion:ru[4] || 'q'}) : null;
+  const bs = bestM ? bestM.san : '';
+  let type = 'other', expl;
+  if (before >= 9000 && after < 9000) { type = 'mate'; expl = 'You had a forced checkmate here, starting with ' + bs + '.'; }
+  else if (after <= -9000) expl = 'This lets them checkmate you' + (replyM ? ', starting with ' + replyM.san : '') + '.';
+  else if (replyM && replyM.captured && replyM.captured !== 'p') { type = 'hung'; expl = 'This leaves your ' + PN[replyM.captured] + ' on ' + replyM.to + ' to be taken with ' + replyM.san + '.'; }
+  else if (bestM && (bestM.captured || /[+#]/.test(bestM.san))) { type = 'tactic'; expl = 'You missed ' + bs + (bestM.captured ? ', which wins their ' + PN[bestM.captured] + ' on ' + bestM.to : ', a strong check') + '.'; }
+  else expl = replyM ? 'This gives them ' + replyM.san + ' and a much better game.' : 'This makes your position worse.';
+  if (type !== 'mate' && bs) expl += ' Better was ' + bs + '.';
+  return {type, expl, replySan:replyM ? replyM.san : ''};
+}
+function classify(sans, E) {
+  const {fens, ev, best} = E, out = [];
+  for (let i = 0; i < sans.length && i + 1 < fens.length; i++) {
+    const mover = fens[i].split(' ')[1], s = mover === 'w' ? 1 : -1, before = s * ev[i], after = s * ev[i + 1];
+    const d = Math.max(0, winP(before) - winP(after));
+    const acc = Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * (winP(before) - winP(after))) - 3.1669));
+    const bu = best[i] && best[i] !== '(none)' ? best[i] : null, bestSan = bu ? uciToSan(fens[i], bu) : '';
+    const cls = bestSan === sans[i] || d < 1 ? 'B' : d < 6 ? 'G' : d < 12 ? 'I' : d < 22 ? 'M' : 'X';
+    const rec = {i, mover, cls, d, acc, before, after, bestSan, bu, san:sans[i]};
+    if (cls === 'I' || cls === 'M' || cls === 'X') Object.assign(rec, whyMove(fens, i, bu, best[i + 1], before, after));
+    out.push(rec);
+  }
+  return out;
+}
+const ALIEN_SM = () => { const a = $('alien'); return a ? a.outerHTML.replace('id="alien"', '').replace('class="alien"', 'class="alien sm"') : ''; };
+
 /* ---------- review ---------- */
-const R = {sans:[], start:null, ply:0, me:'w', title:'', evals:null, best:null, live:true, analysing:false};
+const R = {sans:[], start:null, ply:0, me:'w', title:'', live:false, analysing:false, gen:0};
 function loadReview(sans, startFen, meta) {
-  Object.assign(R, {prev:-9, sans:sans.slice(), start:startFen || null, ply:0, me:meta.me || 'w', title:meta.title || '', evals:null, best:null, url:meta.url || ''});
+  R.gen++;
+  Object.assign(R, {prev:-9, sans:sans.slice(), start:startFen || null, ply:0, me:meta.me || 'w', title:meta.title || '', url:meta.url || '', gid:meta.gid || null, E:null, C:null, analysing:false, retry:null, paused:false});
   R.ply = sans.length ? Math.min(sans.length, Math.max(0, meta.ply ?? 0)) : 0;
   dayStat().reviews++; save();
 }
 function rChess(ply) { const c = R.start ? new Chess(R.start) : new Chess(); let last = null; for (let i = 0; i < ply; i++) last = c.move(R.sans[i], {sloppy:true}); return {c, last}; }
-function resumeReview() { board.orient = R.me; board.canMove = () => false; board.onMove = null; reviewRender(); }
+function resumeReview() { board.orient = R.me; board.canMove = () => false; board.onMove = null; R.retry = null; if (!CC.length && IG.games.length) { CC = IG.games.slice(0, 60); ccRender(); } reviewRender(); }
+async function autoReview() {
+  if (!engine || R.analysing || R.C || !R.sans.length) return;
+  const gen = R.gen; R.analysing = true; R.paused = false; stopLive();
+  reviewRender();
+  const E = await evalLine(R.sans, R.start, {depth:11, stop:() => tab !== 'review' || R.gen !== gen, onProg:(i, n) => { if (R.gen === gen && tab === 'review') $('rprog').innerHTML = '<div class="rbusy">' + ALIEN_SM() + '<div><b>Checking this game</b><span class="bar"><i style="width:' + Math.round(100 * i / n) + '%"></i></span><span class="muted">move ' + Math.ceil(i / 2) + ' of ' + Math.ceil(n / 2) + '</span></div></div>'; }});
+  if (R.gen !== gen) return;
+  R.analysing = false;
+  if (!E) { R.paused = true; if (tab === 'review') reviewRender(); return; }
+  R.E = E; R.C = classify(R.sans, E);
+  if (R.gid) { const g = IG.games.find(x => x.id === R.gid); if (g) { S.insight[g.id] = summarise(g, E, R.C); save(); } }
+  if (tab === 'review') reviewRender();
+}
 function reviewRender() {
+  if (R.retry) return retryRender();
   const {c, last} = rChess(R.ply);
   board.arrows = [];
-  if (R.best && R.best[R.ply] && R.ply < R.sans.length) { const b = R.best[R.ply]; board.arrows.push({from:b.slice(0, 2), to:b.slice(2, 4), cls:'good'}); }
+  const rec = R.C && R.ply > 0 ? R.C[R.ply - 1] : null;
+  if (rec && 'IMX'.includes(rec.cls) && rec.bu) board.arrows.push({from:rec.bu.slice(0, 2), to:rec.bu.slice(2, 4), cls:'good'});
   const step = R.prev !== undefined && R.ply === R.prev + 1; R.prev = R.ply;
   board.noAnim = !step; board.set(c, last); if (step) fx(last, c);
   $('rtitle').textContent = R.sans.length ? (R.title || 'Game') : 'No game loaded yet';
-  const marks = R.marks || {};
-  $('rmoves').innerHTML = R.sans.map((m, i) => (i % 2 ? '' : '<b>' + (i / 2 + 1) + '.</b>') + '<a data-p="' + (i + 1) + '" class="' + (i + 1 === R.ply ? 'cur ' : '') + (marks[i] ? marks[i].cls : '') + '">' + esc(m) + (marks[i] ? marks[i].sym : '') + '</a>').join(' ');
+  const ps = R.sans.length && !R.start ? prepStatus(R.sans, R.me) : null, bookPly = ps ? ps.ply : 0;
+  // move list
+  $('rmoves').innerHTML = R.sans.map((m, i) => { const k = R.C && R.C[i] ? R.C[i].cls : ''; return (i % 2 ? '' : '<b>' + (i / 2 + 1) + '.</b>') + '<a data-p="' + (i + 1) + '" class="' + (i + 1 === R.ply ? 'cur ' : '') + (k ? 'c' + k : '') + '">' + esc(m) + (k ? CLS[k].sym : '') + '</a>'; }).join(' ');
   $('rmoves').querySelectorAll('[data-p]').forEach(a => a.onclick = () => { R.ply = +a.dataset.p; reviewRender(); });
-  const ps = R.sans.length && !R.start ? prepStatus(R.sans.slice(0, Math.max(R.ply, R.sans.length)), R.me) : null;
+  // coach line for the current move
+  let coach = '';
+  if (!R.sans.length) coach = '';
+  else if (!R.C) coach = R.paused ? '<div class="rcoach"><p>The check stopped when you left this screen.</p><button class="pri" id="rgo">Check this game</button></div>' : '';
+  else if (!rec) coach = '<div class="rcoach">' + ALIEN_SM() + '<p>Start of the game. Step forward with the arrows, or tap a key moment below.</p></div>';
+  else {
+    const mine = rec.mover === R.me, inBook = R.ply - 1 < bookPly && !R.start;
+    const lab = inBook ? 'Book' : CLS[rec.cls].n, col = inBook ? '#8fb4ff' : CLS[rec.cls].c;
+    const text = inBook ? 'From your opening lines.' : 'IMX'.includes(rec.cls) ? rec.expl : rec.cls === 'B' ? (mine ? 'The best move here.' : 'Their best move.') : (mine ? 'A good move.' : 'A good move by them.');
+    coach = '<div class="rcoach">' + ALIEN_SM() + '<div><span class="mbadge" style="background:' + col + '">' + esc(moveLabel(rec.i, rec.san)) + ' · ' + lab + '</span><span class="muted"> ' + (mine ? 'you' : 'opponent') + '</span><p>' + esc(text) + '</p>' +
+      (mine && 'MX'.includes(rec.cls) && rec.bu ? '<button class="pri" id="rretry">Retry this move</button>' : '') + '</div></div>';
+  }
+  $('rcoachbox').innerHTML = coach;
+  if ($('rgo')) $('rgo').onclick = autoReview;
+  if ($('rretry')) $('rretry').onclick = () => startRetry(R.ply - 1);
+  if (R.C) { $('rprog').innerHTML = ''; renderReviewSummary(); } else { $('rsum').innerHTML = ''; $('rkeys').innerHTML = ''; $('rgraph').innerHTML = ''; }
   $('rprep').textContent = ps && ps.kind !== 'in' ? prepText(ps) : '';
-  if (R.evals && R.evals[R.ply] !== undefined) setEval(R.evals[R.ply], null);
-  if (R.live && engine) live(c);
-  else { $('rline').textContent = ''; }
+  if (R.E && R.E.ev[R.ply] !== undefined) setEval(R.E.ev[R.ply], null);
+  if (R.live && engine) live(c); else $('rline').textContent = '';
+  if (!R.C && !R.analysing && !R.paused && R.sans.length) autoReview();
+}
+function renderReviewSummary() {
+  const me = R.C.filter(r => r.mover === R.me), op = R.C.filter(r => r.mover !== R.me);
+  const avg = a => a.length ? Math.round(a.reduce((t, r) => t + r.acc, 0) / a.length) : 0;
+  const cnt = (a, k) => a.filter(r => r.cls === k).length;
+  $('rsum').innerHTML = '<div class="card rsum"><div class="vs"><div><span class="muted">You</span><b>' + avg(me) + '%</b></div><span class="muted">accuracy</span><div><span class="muted">Them</span><b>' + avg(op) + '%</b></div></div>' +
+    Object.keys(CLS).map(k => '<div class="crow"><span>' + cnt(me, k) + '</span><span class="cl"><i style="background:' + CLS[k].c + '"></i>' + CLS[k].n + '</span><span>' + cnt(op, k) + '</span></div>').join('') + '</div>';
+  // key moments: three biggest swings
+  const keys = R.C.slice().sort((a, b) => b.d - a.d).filter(r => r.d >= 8).slice(0, 3).sort((a, b) => a.i - b.i);
+  $('rkeys').innerHTML = keys.length ? '<h4>Key moments</h4>' + keys.map(r => '<button class="kcard" data-k="' + (r.i + 1) + '"><span class="mbadge" style="background:' + CLS[r.cls].c + '">' + esc(moveLabel(r.i, r.san)) + CLS[r.cls].sym + '</span><span>' + (r.mover === R.me ? 'You' : 'Them') + ': ' + esc(r.expl || CLS[r.cls].n) + '</span></button>').join('') : '<p class="muted">No big swings in this game.</p>';
+  $('rkeys').querySelectorAll('[data-k]').forEach(b => b.onclick = () => { R.ply = +b.dataset.k; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
+  drawEvalGraph();
+}
+function drawEvalGraph() {
+  const svg = $('rgraph'), W = svg.clientWidth || 600, H = 80, n = R.E.ev.length, x = i => W * i / Math.max(1, n - 1), y = v => H * (1 - winP(v) / 100);
+  const pts = R.E.ev.map((v, i) => x(i).toFixed(1) + ',' + y(v).toFixed(1)).join(' ');
+  const dots = R.C.filter(r => 'MX'.includes(r.cls)).map(r => '<circle cx="' + x(r.i + 1) + '" cy="' + y(R.E.ev[r.i + 1]) + '" r="4" fill="' + CLS[r.cls].c + '" stroke="#17132e" stroke-width="1.5"/>').join('');
+  svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+  svg.innerHTML = '<rect width="' + W + '" height="' + H + '" fill="#2a2a2a"/><polygon points="0,' + H + ' ' + pts + ' ' + W + ',' + H + '" fill="#eeeeee"/><line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="#888" stroke-dasharray="3 3"/>' +
+    '<line x1="' + x(R.ply) + '" x2="' + x(R.ply) + '" y1="0" y2="' + H + '" stroke="#ffc94d" stroke-width="2"/>' + dots;
+  svg.onclick = e => { const b = svg.getBoundingClientRect(); R.ply = Math.max(0, Math.min(R.sans.length, Math.round((e.clientX - b.left) / b.width * (n - 1)))); reviewRender(); };
+}
+function startRetry(i) {
+  const rec = R.C[i]; if (!rec || !rec.bu) return;
+  const {c, last} = rChess(i);
+  R.retry = {i, rec, c, tries:0, done:false};
+  board.orient = R.me; board.canMove = col => R.retry && !R.retry.done && col === rec.mover; board.onMove = retryMove;
+  board.arrows = []; board.noAnim = true; board.set(c, last);
+  retryRender('Find a better move than ' + rec.san + '.');
+}
+function retryRender(msg) {
+  const t = R.retry; if (!t) return;
+  $('rcoachbox').innerHTML = '<div class="rcoach">' + ALIEN_SM() + '<div><span class="mbadge" style="background:#8fb4ff">Retry · ' + esc(moveLabel(t.i, t.rec.san)) + '</span><p>' + (msg || '') + '</p><div class="btns">' + (t.done ? '' : '<button id="rtshow">Show me</button>') + '<button id="rtback">Back to the game</button></div></div></div>';
+  $('rtback').onclick = () => { R.retry = null; resumeReview(); };
+  if ($('rtshow')) $('rtshow').onclick = () => { board.arrows = [{from:t.rec.bu.slice(0, 2), to:t.rec.bu.slice(2, 4), cls:'good'}]; board.render(); };
+}
+function retryMove(m) {
+  const t = R.retry, c = new Chess(t.c.fen()), got = c.move(m); if (!got) return;
+  if (got.san === t.rec.bestSan || c.in_checkmate()) { t.c.move(m); t.done = true; board.set(t.c, got); fx(got, t.c); dayStat().puzzles = (dayStat().puzzles || 0) + 1; save(); retryRender('<span class="ok">' + esc(got.san) + ' is right.</span> ' + esc(t.rec.expl || '')); }
+  else { t.tries++; fxWrong(); board.doFlash(m.to, 'wrong'); if (t.tries >= 2) { board.arrows = [{from:t.rec.bu.slice(0, 2), to:t.rec.bu.slice(2, 4), cls:'good'}]; board.render(); } retryRender('<span class="bad">' + esc(got.san) + ' isn\'t it.</span> ' + (t.tries >= 2 ? 'The arrow shows the move.' : 'Look at every check and capture first.')); }
 }
 let liveTimer = null;
 function live(c) {
@@ -3176,14 +3325,14 @@ function live(c) {
     if (tab !== 'review') return;
     const l = lines[0]; setEval(l.cp, l.mate);
     $('rline').innerHTML = lines.map(x => '<span><b>' + esc(fmtEval(x.cp, x.mate)) + '</b> ' + esc(pvToSan(fen, x.pv, 6)) + '</span>').join('') + '<i class="muted">depth ' + l.depth + '</i>';
-    if (!(R.best && R.best[R.ply]) && l.pv[0]) { board.arrows = [{from:l.pv[0].slice(0, 2), to:l.pv[0].slice(2, 4), cls:'eng'}]; board.render(); }
+    if (l.pv[0]) { board.arrows = [{from:l.pv[0].slice(0, 2), to:l.pv[0].slice(2, 4), cls:'eng'}]; board.render(); }
   }}), 150);
 }
 function stopLive() { clearTimeout(liveTimer); if (engine) engine.stop(); }
 $('rlive').onchange = e => { R.live = e.target.checked; if (!R.live) { stopLive(); $('rline').textContent = ''; } reviewRender(); };
 function navStep(k) {
   if (tab === 'openings' && study) { const n = study.line.sans.length; study.ply = k === 'first' ? 0 : k === 'last' ? n : Math.max(0, Math.min(n, study.ply + (k === 'next' ? 1 : -1))); studyRender(); return; }
-  if (tab !== 'review') return;
+  if (tab !== 'review' || R.retry) return;
   R.ply = k === 'first' ? 0 : k === 'last' ? R.sans.length : Math.max(0, Math.min(R.sans.length, R.ply + (k === 'next' ? 1 : -1))); reviewRender();
 }
 function updNav() { $('navrow').hidden = !(tab === 'review' || (tab === 'openings' && !!study)); }
@@ -3208,37 +3357,6 @@ $('rpaste').onclick = () => {
   const me = u && (hd.Black || '').toLowerCase() === u ? 'b' : 'w';
   loadReview(c.history(), hd.FEN || null, {me, title:(hd.White || 'White') + ' vs ' + (hd.Black || 'Black')});
   $('rloadmsg').textContent = ''; board.orient = R.me; reviewRender();
-};
-$('rcheck').onclick = async () => {
-  if (!engine || !R.sans.length || R.analysing) return;
-  R.analysing = true; stopLive(); const live0 = R.live; R.live = false;
-  const n = R.sans.length, evals = [], best = [];
-  for (let i = 0; i <= n; i++) {
-    $('rprog').innerHTML = 'Checking move ' + Math.min(i + 1, n) + ' of ' + n + '... <span class="bar"><i style="width:' + (100 * i / n) + '%"></i></span>';
-    const {c} = rChess(i);
-    if (c.in_checkmate()) { evals[i] = c.turn() === 'w' ? -10000 : 10000; continue; }
-    if (c.game_over()) { evals[i] = 0; continue; }
-    const r = await engine.analyse(c.fen(), {depth:11});
-    if (!r) { R.analysing = false; $('rprog').textContent = 'Stopped.'; return; }
-    evals[i] = r.lines[0] ? r.lines[0].cp : 0; best[i] = r.best;
-  }
-  const marks = {}, found = [];
-  const cl = v => Math.max(-1000, Math.min(1000, v));
-  for (let i = 0; i < n; i++) {
-    const first = R.start ? R.start.split(' ')[1] : 'w', mover = i % 2 === 0 ? first : (first === 'w' ? 'b' : 'w');
-    const loss = mover === 'w' ? cl(evals[i]) - cl(evals[i + 1]) : cl(evals[i + 1]) - cl(evals[i]);
-    const bestSan = best[i] ? uciToSan(rChess(i).c.fen(), best[i]) : '';
-    if (bestSan === R.sans[i]) continue;
-    let m = null;
-    if (loss >= 300) m = {sym:'??', cls:'bl', word:'Blunder'}; else if (loss >= 150) m = {sym:'?', cls:'mi', word:'Mistake'}; else if (loss >= 70) m = {sym:'?!', cls:'in', word:'Inaccuracy'};
-    if (m) { marks[i] = m; if (mover === R.me) found.push({i, m, loss, bestSan}); }
-  }
-  Object.assign(R, {evals, best, marks, found}); R.analysing = false; R.live = live0;
-  const nb = found.filter(f => f.m.sym === '??').length, nm = found.filter(f => f.m.sym === '?').length;
-  $('rprog').innerHTML = '<p><b>' + nb + ' blunder' + (nb === 1 ? '' : 's') + ' and ' + nm + ' mistake' + (nm === 1 ? '' : 's') + '</b> by you. Tap one to see the better move (green arrow).</p><ul class="found">' +
-    found.map(f => '<li><a data-p="' + f.i + '"><b class="' + f.m.cls + '">' + esc(moveLabel(f.i, R.sans[f.i])) + f.m.sym + '</b> ' + f.m.word + '. Better was ' + esc(f.bestSan) + '.</a></li>').join('') + '</ul>';
-  $('rprog').querySelectorAll('[data-p]').forEach(a => a.onclick = () => { R.ply = +a.dataset.p; reviewRender(); });
-  reviewRender();
 };
 $('rplay').onclick = () => {
   const c = rChess(R.ply).c; if (c.game_over()) return;
@@ -3265,9 +3383,9 @@ $('ccfetch').onclick = async () => {
   }
 };
 function ccRender() {
-  const rows = CC.map((g, i) => '<li><a data-i="' + i + '"><span class="res ' + g.res + '">' + {w:'Won', d:'Draw', l:'Lost'}[g.res] + '</span> vs ' + esc(g.opp) + ' (' + esc(g.oppR) + ') <span class="muted">' + (g.me === 'w' ? 'White' : 'Black') + ' · ' + esc(g.tc) + ' · ' + dstr(g.date) + (g.eco ? ' · ' + esc(g.eco) : '') + '</span></a></li>').join('');
+  const rows = CC.map((g, i) => '<li><a data-i="' + i + '"><span class="res ' + g.res + '">' + {w:'Won', d:'Draw', l:'Lost'}[g.res] + '</span> vs ' + esc(g.opp) + ' (' + esc(g.oppR) + ') <span class="muted">' + (g.me === 'w' ? 'White' : 'Black') + ' · ' + esc(g.tc) + ' · ' + dstr(g.date) + (g.eco ? ' · ' + esc(g.eco) : '') + (S.insight[g.id] && S.insight[g.id].acc !== null ? ' · ' + Math.round(S.insight[g.id].acc) + '%' : '') + '</span></a></li>').join('');
   $('cclist').innerHTML = '<div class="btns"><button class="pri" id="ccrep">Opening report</button></div><div id="ccreport"></div><ul class="games">' + rows + '</ul>';
-  $('cclist').querySelectorAll('[data-i]').forEach(a => a.onclick = () => { const g = CC[+a.dataset.i]; loadReview(g.sans, null, {me:g.me, title:'vs ' + g.opp + ', ' + dstr(g.date), url:g.url}); board.orient = R.me; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
+  $('cclist').querySelectorAll('[data-i]').forEach(a => a.onclick = () => { const g = CC[+a.dataset.i]; loadReview(g.sans, null, {me:g.me, title:'vs ' + g.opp + ', ' + dstr(g.date), url:g.url, gid:g.id}); board.orient = R.me; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
   $('ccrep').onclick = ccReport;
 }
 function ccReport() {
@@ -3283,7 +3401,7 @@ function ccReport() {
   $('ccreport').innerHTML = '<table class="stack"><thead><tr><th>Closest line</th><th>Won-drew-lost</th><th>You left prep</th></tr></thead><tbody>' +
     rows.map(([k, a]) => '<tr><td>' + esc(k) + '</td><td>' + a.w + '-' + a.d + '-' + a.l + '</td><td>' + a.you + '</td></tr>').join('') + '</tbody></table>' +
     (leaks.length ? '<h4>Where you left your prep</h4><ul class="found">' + leaks.slice(0, 12).map((x, j) => '<li><a data-l="' + j + '">' + esc(prepText(x.ps)) + ' <span class="muted">vs ' + esc(x.g.opp) + '</span></a></li>').join('') + '</ul>' : '<p>You never left your own lines in these games. Nice.</p>');
-  $('ccreport').querySelectorAll('[data-l]').forEach(a => a.onclick = () => { const x = leaks[+a.dataset.l]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp, url:x.g.url, ply:x.ps.ply}); board.orient = R.me; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
+  $('ccreport').querySelectorAll('[data-l]').forEach(a => a.onclick = () => { const x = leaks[+a.dataset.l]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp, url:x.g.url, ply:x.ps.ply, gid:x.g.id}); board.orient = R.me; reviewRender(); window.scrollTo({top:0, behavior:'smooth'}); });
 }
 
 /* ---------- lessons ---------- */
@@ -3394,47 +3512,31 @@ const month = d => d.getFullYear() + '-' + pad(d.getMonth() + 1);
 const TYPE = {hung:'Left a piece where it could be taken', tactic:'Missed a capture or check that won', mate:'Missed a forced mate', other:'Positional or other slip'};
 
 async function analyseGame(g) {
-  const fens = [new Chess().fen()], c = new Chess();
-  for (const m of g.sans) { c.move(m, {sloppy:true}); fens.push(c.fen()); }
-  const n = g.sans.length, ev = [], best = [];
-  for (let i = 0; i <= n; i++) {
-    if (IG.stop) return null;
-    const p = new Chess(fens[i]);
-    if (p.in_checkmate()) { ev[i] = p.turn() === 'w' ? -10000 : 10000; continue; }
-    if (p.game_over()) { ev[i] = 0; continue; }
-    const r = await engine.analyse(fens[i], {depth:10});
-    if (!r) return null;
-    ev[i] = r.lines[0] ? r.lines[0].cp : 0; best[i] = r.best;
+  const E = await evalLine(g.sans, null, {depth:10, stop:() => IG.stop});
+  if (!E) return null;
+  return summarise(g, E, classify(g.sans, E));
+}
+function summarise(g, E, C) {
+  const mine = C.filter(r => r.mover === g.me), opp = C.filter(r => r.mover !== g.me);
+  const avg = a => a.length ? Math.round(10 * a.reduce((t, r) => t + r.acc, 0) / a.length) / 10 : null;
+  const out = {v:2, acc:avg(mine), oppAcc:avg(opp), cnt:{}, ocnt:{}, bl:0, mi:0, inn:0, hung:0, tactic:0, mate:0, other:0, ph:{op:0, mid:0, end:0}, phAcc:{}, ex:[], d:dstr(g.date), tc:g.tc, fam:g.fam, res:g.res, me:g.me, myR:g.myR, moves:mine.length};
+  for (const r of mine) out.cnt[r.cls] = (out.cnt[r.cls] || 0) + 1;
+  for (const r of opp) out.ocnt[r.cls] = (out.ocnt[r.cls] || 0) + 1;
+  out.bl = out.cnt.X || 0; out.mi = out.cnt.M || 0; out.inn = out.cnt.I || 0;
+  const phase = r => r.i < 20 ? 'op' : pieceCount(E.fens[r.i]) <= 6 ? 'end' : 'mid', phs = {op:[], mid:[], end:[]};
+  for (const r of mine) phs[phase(r)].push(r);
+  for (const k in phs) out.phAcc[k] = avg(phs[k]);
+  for (const r of mine) if (r.cls === 'M' || r.cls === 'X') {
+    out.ph[phase(r)]++; out[r.type || 'other']++;
+    if (out.ex.length < 6) out.ex.push({ply:r.i, san:r.san, best:r.bestSan, type:r.type || 'other', k:r.cls === 'X' ? 'bl' : 'mi', expl:r.expl || ''});
   }
-  const out = {bl:0, mi:0, inn:0, hung:0, tactic:0, mate:0, other:0, ph:{op:0, mid:0, end:0}, ex:[], d:dstr(g.date), tc:g.tc, fam:g.fam, res:g.res, me:g.me, myR:g.myR};
-  let accSum = 0, accN = 0;
-  const cl = v => Math.max(-1000, Math.min(1000, v)), s = g.me === 'w' ? 1 : -1;
-  for (let i = 0; i < n; i++) {
-    if ((i % 2 === 0 ? 'w' : 'b') !== g.me) continue;
-    const before = s * ev[i], after = s * ev[i + 1];
-    accSum += Math.max(0, Math.min(100, 103.1668 * Math.exp(-0.04354 * (winPct(before) - winPct(after))) - 3.1669)); accN++;
-    const bestSan = best[i] && best[i] !== '(none)' ? uciToSan(fens[i], best[i]) : '';
-    if (!bestSan || bestSan === g.sans[i]) continue;
-    const loss = cl(before) - cl(after);
-    const k = loss >= 300 ? 'bl' : loss >= 150 ? 'mi' : loss >= 70 ? 'inn' : null;
-    if (!k) continue;
-    out[k]++;
-    if (k === 'inn') continue;
-    out.ph[i < 20 ? 'op' : pieceCount(fens[i]) <= 6 ? 'end' : 'mid']++;
-    let type = 'other';
-    if (before >= 9000 && after < 9000) type = 'mate';
-    else {
-      const rb = best[i + 1], hit = rb && rb !== '(none)' ? new Chess(fens[i + 1]).get(rb.slice(2, 4)) : null;
-      if (hit && hit.type !== 'p') type = 'hung';
-      else { const bm = new Chess(fens[i]).move({from:best[i].slice(0, 2), to:best[i].slice(2, 4), promotion:best[i][4] || 'q'}); if (bm && (bm.captured || /[+#]/.test(bm.san))) type = 'tactic'; }
-    }
-    out[type]++;
-    if (out.ex.length < 6) out.ex.push({ply:i, san:g.sans[i], best:bestSan, loss:Math.round(loss), type, k});
-  }
-  out.acc = accN ? Math.round(10 * accSum / accN) / 10 : null; out.moves = accN;
+  const s = g.me === 'w' ? 1 : -1, my = E.ev.map(v => s * v);
+  out.cleanOpen = !mine.some(r => r.i < 20 && (r.cls === 'M' || r.cls === 'X'));
+  out.comeback = g.res === 'w' && my.some(v => v <= -300);
+  out.thrown = g.res !== 'w' && my.some(v => v >= 300);
+  if (g.res === 'l') { const r = mine.find(r => r.before > -150 && r.after < -150 && my.slice(r.i + 1).every(v => v < -150)); if (r) out.dec = {ply:r.i, type:r.type || 'other', san:r.san}; }
   return out;
 }
-
 function igFiltered() { return IG.games.filter(g => !IG.tc || g.tc === IG.tc); }
 function rec(list) { const r = {w:0, d:0, l:0}; for (const g of list) r[g.res]++; return r; }
 const recTxt = r => r.w + '-' + r.d + '-' + r.l;
@@ -3448,10 +3550,96 @@ function anAgg(list) {
     types:{hung:sum('hung'), tactic:sum('tactic'), mate:sum('mate'), other:sum('other')}, ph:{op:a.reduce((t, x) => t + x.ph.op, 0), mid:a.reduce((t, x) => t + x.ph.mid, 0), end:a.reduce((t, x) => t + x.ph.end, 0)}};
 }
 
+/* ---------- game-style insights: skills, fixes, trends, badges, quest ---------- */
+const v2 = list => list.map(g => ({g, a:S.insight[g.id]})).filter(x => x.a && x.a.v === 2);
+const clamp = v => Math.max(0, Math.min(100, Math.round(v)));
+const gradeOf = v => v === null ? '-' : v >= 85 ? 'A' : v >= 70 ? 'B' : v >= 55 ? 'C' : v >= 40 ? 'D' : 'E';
+const gradeCol = v => v === null ? '#5a547d' : v >= 85 ? '#5fd38d' : v >= 70 ? '#9fd8b6' : v >= 55 ? '#e8d36a' : v >= 40 ? '#ffb057' : '#ff6b6b';
+function skills(list) {
+  const X = v2(list), n = X.length, mean = a => a.length ? a.reduce((t, v) => t + v, 0) / a.length : null;
+  const opAcc = mean(X.map(x => x.a.phAcc.op).filter(v => v !== null)), clean = n ? X.filter(x => x.a.cleanOpen).length / n : null;
+  const endAcc = mean(X.map(x => x.a.phAcc.end).filter(v => v !== null && v !== undefined));
+  const accs = X.map(x => x.a.acc).filter(v => v !== null), m = mean(accs), sd = accs.length > 2 ? Math.sqrt(mean(accs.map(v => (v - m) ** 2))) : null;
+  const lost = list.filter(g => g.res === 'l').length, onTime = list.filter(g => g.res === 'l' && g.how === 'timeout').length;
+  return [
+    {k:'Openings', v:n ? clamp(.6 * (opAcc ?? 0) + 40 * clean) : null, note:'Accuracy in your first 10 moves'},
+    {k:'Tactics', v:n ? clamp(100 - 35 * mean(X.map(x => x.a.tactic + x.a.mate))) : null, note:'Wins you spotted with a capture or check'},
+    {k:'Safe pieces', v:n ? clamp(100 - 35 * mean(X.map(x => x.a.hung))) : null, note:'How rarely you leave pieces to be taken'},
+    {k:'Endgames', v:endAcc === null ? null : clamp(endAcc), note:'Accuracy once most pieces are off'},
+    {k:'Time use', v:list.length ? clamp(100 - 300 * onTime / list.length) : null, note:onTime + ' of ' + lost + ' losses on time'},
+    {k:'Consistency', v:sd === null ? null : clamp(100 - 2.5 * sd), note:'How steady your accuracy is'},
+  ];
+}
+function radar(sk) {
+  const c = 110, R0 = 78, pt = (i, r) => [c + r * Math.sin(Math.PI * 2 * i / 6), c - r * Math.cos(Math.PI * 2 * i / 6)];
+  const ring = f => sk.map((_, i) => pt(i, R0 * f).join(',')).join(' ');
+  const poly = sk.map((s, i) => pt(i, R0 * (s.v ?? 0) / 100).join(',')).join(' ');
+  return '<svg class="radar" viewBox="0 0 220 220">' + [1, .66, .33].map(f => '<polygon points="' + ring(f) + '" fill="none" stroke="#3b3370"/>').join('') +
+    sk.map((_, i) => '<line x1="' + c + '" y1="' + c + '" x2="' + pt(i, R0)[0] + '" y2="' + pt(i, R0)[1] + '" stroke="#3b3370"/>').join('') +
+    '<polygon points="' + poly + '" fill="rgba(255,201,77,.35)" stroke="#ffc94d" stroke-width="2.5" stroke-linejoin="round"/>' +
+    sk.map((s, i) => { const [x, y] = pt(i, R0 + 18); return '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle">' + esc(s.k) + '</text>'; }).join('') + '</svg>';
+}
+const FIXTIP = {hung:'Before every move, ask what their last move attacks and what your move leaves loose.', tactic:'Look at every check and capture you have before anything else.', mate:'When their king is open, check every check first.', other:'Slow down on quiet moves and ask what your opponent wants next.'};
+function fixes(list) {
+  const X = v2(list), F = [];
+  const losses = X.filter(x => x.g.res === 'l'), dec = {};
+  for (const x of losses) if (x.a.dec) dec[x.a.dec.type] = (dec[x.a.dec.type] || 0) + 1;
+  for (const [t, n] of Object.entries(dec)) F.push({n, of:losses.length, title:n + ' of your ' + losses.length + ' checked losses turned on this: ' + TYPE[t].toLowerCase() + '.', tip:FIXTIP[t], act:t === 'hung' || t === 'tactic' || t === 'mate' ? 'puz' : null});
+  const thrown = X.filter(x => x.a.thrown).length;
+  if (thrown) F.push({n:thrown, title:'You were clearly winning in ' + thrown + ' game' + (thrown > 1 ? 's' : '') + ' you didn\'t win.', tip:'When you\'re ahead, trade pieces, keep your king safe and check their threats every move.', act:null});
+  const lost = list.filter(g => g.res === 'l'), onTime = lost.filter(g => g.how === 'timeout').length;
+  if (onTime >= 2) F.push({n:onTime, title:onTime + ' of your ' + lost.length + ' losses were on time.', tip:'Play your opening moves quickly from your drills, and keep a couple of minutes for the end.', act:null});
+  const weak = weakLines()[0];
+  if (weak) F.push({n:LS[weak.id].left, title:'You left your ' + weak.name + ' line in ' + LS[weak.id].left + ' game' + (LS[weak.id].left > 1 ? 's' : '') + '.', tip:'A two-minute drill fixes this one.', act:'drill:' + weak.id});
+  return F.sort((a, b) => b.n - a.n).slice(0, 3);
+}
+function trends(list) {
+  const X = v2(list).slice().sort((a, b) => b.g.date - a.g.date);
+  if (X.length < 12) return null;
+  const a = X.slice(0, 10), b = X.slice(10, 20), m = (arr, f) => arr.reduce((t, x) => t + f(x), 0) / arr.length;
+  const sc = arr => 100 * m(arr, x => x.g.res === 'w' ? 1 : x.g.res === 'd' ? .5 : 0);
+  return [
+    {k:'Accuracy', now:m(a, x => x.a.acc || 0), was:m(b, x => x.a.acc || 0), unit:'%', good:1},
+    {k:'Blunders a game', now:m(a, x => x.a.bl), was:m(b, x => x.a.bl), unit:'', good:-1, dp:1},
+    {k:'Score', now:sc(a), was:sc(b), unit:'%', good:1},
+  ];
+}
+const TIERS = [1, 5, 15, 40];
+function badgeList(list) {
+  const X = v2(IG.games), sumDays = k => Object.values(S.days).reduce((t, d) => t + (d[k] || 0), 0);
+  return [
+    {k:'Blunder-free', n:X.filter(x => x.a.bl === 0).length, d:'Games with no blunders'},
+    {k:'Clean opening', n:X.filter(x => x.a.cleanOpen).length, d:'No mistakes in the first 10 moves'},
+    {k:'Comeback', n:X.filter(x => x.a.comeback).length, d:'Won after being clearly worse'},
+    {k:'Checkmate!', n:IG.games.filter(g => g.res === 'w' && g.how === 'checkmated').length, d:'Wins by checkmate'},
+    {k:'Puzzle solver', n:sumDays('puzzles'), d:'Puzzles and retries solved'},
+    {k:'Opening scholar', n:sumDays('drills'), d:'Opening drills done', tiers:[10, 50, 150, 400]},
+  ];
+}
+function medal(level) {
+  const col = ['#4a4470', '#c98a4b', '#c9d1e0', '#ffc94d', '#9ef0ff'][level];
+  return '<svg viewBox="0 0 48 48"><path d="M16 2h6l4 12h-6zM32 2h-6l-4 12h6z" fill="' + (level ? '#ff6b6b' : '#3b3370') + '"/><circle cx="24" cy="30" r="15" fill="' + col + '"/><circle cx="24" cy="30" r="10" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/><path d="M24 23l2.2 4.6 5 .6-3.7 3.4 1 5-4.5-2.5-4.5 2.5 1-5-3.7-3.4 5-.6z" fill="rgba(255,255,255,' + (level ? .85 : .25) + ')"/></svg>';
+}
+function weekStart() { const x = new Date(); x.setHours(0, 0, 0, 0); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; }
+function quest() {
+  const w = weakness(), ws = weekStart(), key = dstr(ws), wk = v2(IG.games.filter(g => g.date >= ws));
+  const Q = w && w.top === 'hung' ? {t:'Play 3 games this week without leaving a piece to be taken', goal:3, n:wk.filter(x => !x.a.hung).length}
+    : w && (w.top === 'tactic' || w.top === 'mate') ? {t:'Play 3 games this week without missing a winning capture or check', goal:3, n:wk.filter(x => !x.a.tactic && !x.a.mate).length}
+    : {t:'Play 3 games this week with no blunders', goal:3, n:wk.filter(x => !x.a.bl).length};
+  Q.done = Q.n >= Q.goal;
+  if (!S.quests) S.quests = {};
+  if (Q.done && !S.quests[key]) { S.quests[key] = 1; save(); }
+  return Q;
+}
 const TCN = {rapid:'rapid', blitz:'blitz', bullet:'bullet', daily:'daily'};
 function findings(list) {
   const F = [], tcName = IG.tc ? (TCN[IG.tc] || IG.tc) + ' ' : '';
   if (!list.length) return ['I couldn\'t find any games for that time control yet.'];
+  for (const f of fixes(list)) F.push(f.title + ' ' + f.tip);
+  const tr = trends(list);
+  if (tr) { const a = tr[0], b = tr[1]; F.push('In your last 10 games your accuracy was ' + Math.round(a.now) + '%, ' + (a.now >= a.was ? 'up' : 'down') + ' from ' + Math.round(a.was) + '%, and you made ' + b.now.toFixed(1) + ' blunders a game, ' + (b.now <= b.was ? 'down' : 'up') + ' from ' + b.was.toFixed(1) + '.'); }
+  const sk = skills(list).filter(s => s.v !== null);
+  if (sk.length >= 3) { sk.sort((a, b) => b.v - a.v); F.push('Your strongest skill is ' + sk[0].k.toLowerCase() + ' (' + sk[0].v + '). The one to work on is ' + sk[sk.length - 1].k.toLowerCase() + ' (' + sk[sk.length - 1].v + ').'); }
   const r = rec(list), rated = list.filter(g => g.rated).slice().reverse();
   if (rated.length > 1 && IG.tc) {
     const a = rated[0], b = rated[rated.length - 1], d = b.myR - a.myR;
@@ -3502,26 +3690,39 @@ function renderInsights() {
   if (!IG.games.length) { el.innerHTML = ''; IG.find = ['Hi, I\'m Zib. Give me your Chess.com username below and I\'ll go through all your games: your rating, your openings and the mistakes that cost you most.']; IG.fi = 0; coachShow(); return; }
   $('insget').open = false;
   const tcs = [...groupBy(IG.games, g => g.tc).entries()].sort((a, b) => b[1].length - a[1].length);
-  const list = igFiltered(), r = rec(list), an = anAgg(list), rated = list.filter(g => g.rated).slice().reverse();
-  const first = rated[0], last = rated[rated.length - 1];
+  const list = igFiltered(), r = rec(list), X = v2(list), rated = list.filter(g => g.rated).slice().reverse();
+  const first = rated[0], last = rated[rated.length - 1], sk = skills(list), fx3 = fixes(list), tr = trends(list), Q = quest();
+  const todo = list.slice(0, 40).filter(g => !S.insight[g.id] || S.insight[g.id].v !== 2).length;
   let h = '<div class="chips">' + ['', ...tcs.map(t => t[0])].map(t => '<button data-tc="' + esc(t) + '" aria-pressed="' + (IG.tc === t) + '">' + (t ? esc(t) + ' · ' + tcs.find(x => x[0] === t)[1].length : 'All · ' + IG.games.length) + '</button>').join('') + '</div>';
-  h += '<div class="card hero">' + (an ? ring(an.acc, 'accuracy') : ring(Math.round(100 * (r.w + r.d / 2) / (list.length || 1)), 'score')) +
+  // quest
+  h += '<div class="quest' + (Q.done ? ' done' : '') + '"><span class="muted">Weekly quest' + (Q.done ? ' complete, +100 XP' : '') + '</span><br><b>' + esc(Q.t) + '</b><span class="bar"><i style="width:' + Math.min(100, 100 * Q.n / Q.goal) + '%"></i></span><span class="muted">' + Math.min(Q.n, Q.goal) + ' of ' + Q.goal + ' this week</span></div>';
+  // skills
+  if (X.length) h += '<div class="card"><h4 style="margin-top:0">Your skill card</h4><div class="skills">' + radar(sk) + '<div>' + sk.map(s => '<div class="skill"><span class="grade" style="background:' + gradeCol(s.v) + '">' + gradeOf(s.v) + '</span><div><b>' + esc(s.k) + '</b><small>' + esc(s.note) + '</small><span class="bar"><i style="width:' + (s.v ?? 0) + '%;background:' + gradeCol(s.v) + '"></i></span></div><em>' + (s.v ?? '-') + '</em></div>').join('') + '</div></div><p class="muted">Rough scores from your last ' + X.length + ' checked games.</p></div>';
+  // fixes
+  if (fx3.length) h += '<div class="card"><h4 style="margin-top:0">Zib\'s top fixes</h4>' + fx3.map((f, i) => '<div class="fix"><span class="big">' + f.n + '</span><b>' + esc(f.title) + '</b><p>' + esc(f.tip) + '</p>' + (f.act ? '<button data-fix="' + i + '">' + (f.act === 'puz' ? 'Practise with puzzles' : 'Drill it') + '</button>' : '') + '</div>').join('') + '</div>';
+  // trends
+  if (tr) h += '<div class="card"><h4 style="margin-top:0">Last 10 games against the 10 before</h4><div class="trend">' + tr.map(t => { const d = t.now - t.was, good = d * t.good >= 0, f = v => t.dp ? v.toFixed(1) : Math.round(v); return '<div><span>' + t.k + '</span><b>' + f(t.now) + t.unit + '</b><span class="' + (Math.abs(d) < .05 ? '' : good ? 'up' : 'down') + '">' + (Math.abs(d) < .05 ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + f(Math.abs(d)) + t.unit) + '</span></div>'; }).join('') + '</div></div>';
+  // hero numbers
+  h += '<div class="card hero">' + (X.length ? ring(Math.round(X.reduce((t, x) => t + (x.a.acc || 0), 0) / X.length), 'accuracy') : ring(Math.round(100 * (r.w + r.d / 2) / (list.length || 1)), 'score')) +
     '<div class="kpis"><div><b>' + list.length + '</b><span>games</span></div>' +
     (last && IG.tc ? '<div><b>' + last.myR + '</b><span>' + (first ? (last.myR - first.myR >= 0 ? '+' : '') + (last.myR - first.myR) + ' overall' : 'rating') + '</span></div>' : '<div><b>' + score(r) + '</b><span>score</span></div>') +
-    (an ? '<div><b>' + an.bl + '</b><span>blunders a game</span></div><div><b>' + an.n + '</b><span>checked by Stockfish</span></div>' : '<div><b>' + r.w + '</b><span>wins</span></div><div><b>' + r.l + '</b><span>losses</span></div>') +
+    '<div><b>' + (X.length ? (X.reduce((t, x) => t + x.a.bl, 0) / X.length).toFixed(1) : '-') + '</b><span>blunders a game</span></div><div><b>' + X.length + '</b><span>checked by Stockfish</span></div>' +
     '</div><div style="grid-column:1/-1">' + wdl(r) + '<span class="muted">' + r.w + ' won · ' + r.d + ' drawn · ' + r.l + ' lost</span></div></div>';
   if (IG.tc && rated.length > 1) h += '<div class="card"><h4 style="margin-top:0">Rating, ' + esc(IG.tc) + '</h4><svg id="inschart" class="chart" height="190"></svg></div>';
-  h += '<div class="card"><h4 style="margin-top:0">Stockfish check</h4><p class="muted">Runs on this phone, a few seconds a game. Results are kept, so you can stop and carry on later.</p>' +
+  // badges
+  h += '<div class="card"><h4 style="margin-top:0">Badges</h4><div class="badges">' + badgeList(list).map(b => { const T = b.tiers || TIERS, lvl = T.filter(t => b.n >= t).length, next = T[lvl]; return '<div class="badge">' + medal(lvl) + '<b>' + esc(b.k) + '</b><span>' + esc(b.d) + '</span><span class="bar"><i style="width:' + (next ? Math.min(100, 100 * b.n / next) : 100) + '%"></i></span><span>' + b.n + (next ? ' / ' + next : ', top level') + '</span></div>'; }).join('') + '</div></div>';
+  // stockfish check
+  h += '<div class="card"><h4 style="margin-top:0">Stockfish check</h4><p class="muted">' + (todo ? todo + ' of your newest games still need checking. It runs by itself when the app is open, or start it here.' : 'Your newest games are all checked.') + '</p>' +
     '<div class="btns"><select id="insn" aria-label="How many games" style="width:auto"><option value="10">Newest 10</option><option value="25" selected>Newest 25</option><option value="50">Newest 50</option><option value="100">Newest 100</option><option value="9999">All</option></select>' +
     '<button class="pri" id="insgo"' + (IG.running ? ' disabled' : '') + '>Check games</button><button id="insstop"' + (IG.running ? '' : ' disabled') + '>Stop</button></div><p id="insprog" class="muted"></p></div>';
+  const an = anAgg(list);
   if (an) {
     const t = an.types, tt = t.hung + t.tactic + t.mate + t.other || 1, pt = an.ph.op + an.ph.mid + an.ph.end || 1;
     h += '<div class="card"><h4 style="margin-top:0">What your big mistakes are</h4>' + Object.keys(TYPE).sort((a, b) => t[b] - t[a]).map(k => '<div class="hbar"><span>' + TYPE[k] + '</span><b>' + t[k] + '</b><i style="width:' + (100 * t[k] / tt) + '%"></i></div>').join('') +
-      '<h4>When they happen</h4>' + [['op', 'Opening, moves 1 to 10'], ['mid', 'Middlegame'], ['end', 'Endgame']].map(([k, l]) => '<div class="hbar mint"><span>' + l + '</span><b>' + an.ph[k] + '</b><i style="width:' + (100 * an.ph[k] / pt) + '%"></i></div>').join('') +
-      '<p class="muted">Per game: ' + an.bl + ' blunders, ' + an.mi + ' mistakes, ' + an.inn + ' inaccuracies. Accuracy uses the Lichess formula, so it lands close to Chess.com\'s but not exactly on it.</p></div>';
+      '<h4>When they happen</h4>' + [['op', 'Opening, moves 1 to 10'], ['mid', 'Middlegame'], ['end', 'Endgame']].map(([k, l]) => '<div class="hbar mint"><span>' + l + '</span><b>' + an.ph[k] + '</b><i style="width:' + (100 * an.ph[k] / pt) + '%"></i></div>').join('') + '</div>';
     const ex = [];
     for (const g of list) { const a = S.insight[g.id]; if (a) for (const e of a.ex) if (e.k === 'bl') ex.push({g, e}); }
-    if (ex.length) h += '<div class="card"><h4 style="margin-top:0">Blunders to look at</h4><ul class="found">' + ex.slice(0, 8).map((x, j) => '<li><a data-ex="' + j + '"><b class="bl">' + esc(moveLabel(x.e.ply, x.e.san)) + '??</b> ' + esc(TYPE[x.e.type]) + '. Better was <b>' + esc(x.e.best) + '</b>. <span class="muted">vs ' + esc(x.g.opp) + ', ' + dstr(x.g.date) + '</span></a></li>').join('') + '</ul></div>';
+    if (ex.length) h += '<div class="card"><h4 style="margin-top:0">Blunders to look at</h4><ul class="found">' + ex.slice(0, 8).map((x, j) => '<li><a data-ex="' + j + '"><b class="bl">' + esc(moveLabel(x.e.ply, x.e.san)) + '??</b> ' + esc(x.e.expl || TYPE[x.e.type]) + ' <span class="muted">vs ' + esc(x.g.opp) + ', ' + dstr(x.g.date) + '</span></a></li>').join('') + '</ul></div>';
     IG.ex = ex;
   }
   const fams = [...groupBy(list, g => (g.me === 'w' ? 'White: ' : 'Black: ') + g.fam).entries()].filter(x => x[1].length >= 2).sort((a, b) => b[1].length - a[1].length).slice(0, 12);
@@ -3534,7 +3735,8 @@ function renderInsights() {
     '<table class="stack"><tbody><tr><td>As White</td><td>' + recTxt(cw) + ', score ' + score(cw) + '</td></tr><tr><td>As Black</td><td>' + recTxt(cb) + ', score ' + score(cb) + '</td></tr><tr><td>Your wins came by</td><td>' + ends('w') + '</td></tr><tr><td>Your losses came by</td><td>' + ends('l') + '</td></tr></tbody></table></details>';
   el.innerHTML = h;
   el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { IG.tc = b.dataset.tc; IG.fi = 0; renderInsights(); });
-  el.querySelectorAll('[data-ex]').forEach(a => a.onclick = () => { const x = IG.ex[+a.dataset.ex]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp + ', ' + dstr(x.g.date), url:x.g.url, ply:x.e.ply}); showTab('review'); });
+  el.querySelectorAll('[data-ex]').forEach(a => a.onclick = () => { const x = IG.ex[+a.dataset.ex]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp + ', ' + dstr(x.g.date), url:x.g.url, ply:x.e.ply + 1, gid:x.g.id}); showTab('review'); });
+  el.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { const f = fx3[+b.dataset.fix]; if (f.act === 'puz') { showTab('today'); startPuzzles(); } else if (f.act && f.act.startsWith('drill:')) { const l = ALL.find(x => x.id === f.act.slice(6)); showTab('openings'); if (l) { drillQueue = []; startDrill(l); } } window.scrollTo({top:0, behavior:'smooth'}); });
   $('insgo').onclick = runInsights; $('insstop').onclick = () => { IG.stop = true; };
   if ($('inschart')) drawChart(rated);
   IG.find = findings(list); coachShow();
@@ -3553,7 +3755,7 @@ function drawChart(pts) {
 }
 async function runInsights() {
   if (!engine || IG.running) return;
-  const n = +$('insn').value, todo = igFiltered().slice(0, n).filter(g => !S.insight[g.id]);
+  const n = +$('insn').value, todo = igFiltered().slice(0, n).filter(g => !S.insight[g.id] || S.insight[g.id].v !== 2);
   IG.running = true; IG.stop = false; renderInsights();
   let done = 0;
   for (const g of todo) {
@@ -3661,7 +3863,7 @@ const QUIET_TABS = ['today', 'insights', 'lessons'];
 async function autoCheck() {
   if (!engine || IG.running) return;
   try { await engine.ready; } catch (e) { return; }
-  const todo = IG.games.filter(g => !IG.tc || g.tc === IG.tc).slice(0, 20).filter(g => !S.insight[g.id]).slice(0, 5);
+  const todo = IG.games.filter(g => !IG.tc || g.tc === IG.tc).slice(0, 40).filter(g => !S.insight[g.id] || S.insight[g.id].v !== 2).slice(0, 10);
   if (!todo.length) return;
   IG.running = true; IG.stop = false; let done = 0;
   for (const g of todo) {
@@ -3787,7 +3989,7 @@ function puzMove(m) {
     const s = Object.assign({box:0}, S.puz[p.id]), clean = !PZ.failed && PZ.tries === 0;
     s.box = clean ? Math.min(6, s.box + 1) : 0; s.due = addDays(today(), clean ? INTERVALS[Math.max(1, s.box)] : 1); S.puz[p.id] = s;
     dayStat().puzzles = (dayStat().puzzles || 0) + 1; save();
-    puzRender('<span class="ok">' + esc(got.san) + ' is right.</span> ' + (clean ? 'First try.' : 'You\'ll see this one again tomorrow.') + ' Your game move ' + esc(p.e.san) + ' was ' + {hung:'leaving a piece to be taken', tactic:'missing a winning capture or check', mate:'missing a forced mate', other:'a slip'}[p.e.type] + '.');
+    puzRender('<span class="ok">' + esc(got.san) + ' is right.</span> ' + (clean ? 'First try.' : 'You\'ll see this one again tomorrow.') + ' In the game, ' + esc(p.e.san) + ': ' + esc(p.e.expl || TYPE[p.e.type]) + '');
   } else {
     PZ.tries++; PZ.failed = true; fxWrong(); board.doFlash(m.to, 'wrong');
     if (PZ.tries >= 2) { const b = new Chess(PZ.chess.fen()).move(p.e.best, {sloppy:true}); if (b) { board.arrows = [{from:b.from, to:b.to, cls:'good'}]; board.render(); } }
