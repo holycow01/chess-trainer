@@ -24,11 +24,11 @@ h1{font-size:22px;line-height:1;margin:0;white-space:nowrap}
 .chip svg{width:16px;height:16px}
 .lvl{display:grid;gap:2px;min-width:70px}.lvl small{font:600 12px var(--disp);color:var(--mut)}.xp{height:6px;border-radius:3px;background:var(--line);overflow:hidden}.xp i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#ff8f4d)}
 #engstat{width:10px;height:10px;border-radius:50%;background:var(--warn);flex:none;font-size:0}#engstat.ok{background:var(--good)}#engstat.no{background:var(--bad)}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(6,1fr);background:rgba(23,19,46,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(23,19,46,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
 nav button{background:none;border:0;box-shadow:none;color:var(--mut);display:grid;justify-items:center;gap:2px;padding:4px 0;min-height:56px;font:600 12px var(--disp);border-radius:14px;cursor:pointer}
 nav button svg{width:24px;height:24px}
 nav button[aria-selected=true]{color:var(--gold);background:var(--card)}
-@media(min-width:900px){nav{position:sticky;top:53px;bottom:auto;grid-template-columns:repeat(6,auto);justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:6px}nav button{grid-auto-flow:column;gap:8px;padding:6px 16px;min-height:44px;font-size:15px}body{padding-bottom:0}}
+@media(min-width:900px){nav{position:sticky;top:53px;bottom:auto;grid-template-columns:repeat(4,auto);justify-content:center;gap:6px;border-top:0;border-bottom:1px solid var(--line);padding:6px}nav button{grid-auto-flow:column;gap:8px;padding:6px 16px;min-height:44px;font-size:15px}body{padding-bottom:0}}
 main{max-width:1240px;margin:auto;padding:12px;display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:900px){main{grid-template-columns:minmax(0,560px) minmax(0,1fr);align-items:start;padding:20px}#bwrap{position:sticky;top:112px}}
 #bwrap{display:grid;gap:10px}
@@ -155,6 +155,16 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 .op>span:last-child{grid-column:1/-1}.op .acts2{display:flex;gap:6px}.op button{min-height:38px;padding:4px 12px;font-size:14px}
 .op{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.op b{font:600 16px var(--disp)}.op .wdl{grid-column:1/-1;height:8px;margin:2px 0 0}.op span{color:var(--mut);font-size:14px}
 .chart{width:100%;display:block}.chart text{font-size:11px;fill:var(--mut)}.chart .gl{stroke:var(--line)}.chart .pl{fill:none;stroke:var(--gold);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.chart .ar2{fill:url(#cg)}
+/* hud and train */
+#hud{display:grid;gap:8px}#hud>div:empty,#hud>div[hidden]{display:none}#hud .card,#hud .rcoach{margin:0;box-shadow:0 0 0 2px var(--gold) inset}
+#playhud{background:var(--card);border-radius:18px;padding:10px 14px}#playhud p{margin:4px 0}#playhud p:empty{display:none}#playhud .btns{margin:8px 0 2px}
+#rhud{display:grid;gap:8px}
+.more>summary{font-size:19px;padding:4px 0}.more .card{background:transparent;border:0;box-shadow:none;padding:10px 0;margin:6px 0;border-top:1px solid var(--line);border-radius:0}
+.fold{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:12px 0}.fold>summary{font-size:19px;padding:8px 0}
+.startcard{background:linear-gradient(135deg,#3a2e7a,#26204a);border:1px solid #5a4bb0;border-radius:22px;padding:18px;margin:0 0 12px}
+.startcard h2{margin:0 0 4px}.startcard .go{width:100%;min-height:64px;font-size:22px;margin-top:12px}
+.sbar{display:flex;gap:6px;margin:0 0 8px}.sbar span{flex:1;text-align:center;font:600 13px var(--disp);padding:4px 0;border-radius:999px;background:var(--line);color:var(--mut)}.sbar span.on{background:var(--gold);color:#2a1d00}.sbar span.done{background:var(--good);color:#0d2a18}
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}.steps span{background:rgba(255,255,255,.08);border-radius:999px;padding:3px 10px;font-size:14px}.steps span.done{background:var(--good);color:#0d2a18}
 /* review */
 .alien.sm{width:44px;height:50px;flex:none;animation:none;cursor:default}
 .rcoach{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin:10px 0}
@@ -190,27 +200,41 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
 <header>
   <div class="top"><h1>Chess trainer</h1><div id="strip"></div><span id="engstat" title="Engine loading">Engine loading</span></div>
 </header>
-<nav role="tablist" aria-label="Sections"><button id="t-today" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg>Today</button><button id="t-openings" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h6"/></svg>Openings</button><button id="t-play" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9.5 9.5 8 16h8l-1.5-6.5M6 20h12l-1-4H7z"/></svg>Play</button><button id="t-review" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Review</button><button id="t-insights" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button><button id="t-lessons" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5M22 9v6"/></svg>Lessons</button></nav>
+<nav role="tablist" aria-label="Sections"><button id="t-train" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Train</button><button id="t-play" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M9.5 9.5 8 16h8l-1.5-6.5M6 20h12l-1-4H7z"/></svg>Play</button><button id="t-review" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg>Review</button><button id="t-insights" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Insights</button></nav>
 <main>
   <div id="bwrap">
     <div class="brow"><div id="evalbar"><div id="evalfill"></div></div><div id="bcol"><div id="board"></div></div></div>
     <div id="navrow" hidden><button id="rfirst" aria-label="Back to the start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 5v14M18 6l-7 6 7 6"/></svg></button><button id="rprev" aria-label="Back one move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button id="rnext" aria-label="Forward one move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button><button id="rlast" aria-label="Go to the last move"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M18 5v14M6 6l7 6-7 6"/></svg></button><button id="rflip" aria-label="Flip the board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M4 7l3-3 3 3M17 20V4M14 17l3 3 3-3"/></svg></button></div>
+    <div id="hud">
+      <div data-for="train" id="opwork"></div>
+      <div data-for="play" id="playhud"><p id="pstatus"></p><p id="pprep" class="idea"></p><div class="btns"><button class="pri" id="pnew">New game</button><button id="pundo">Take back</button><button id="phint">Hint</button><button id="presign">Resign</button><button id="preview">Review it</button></div></div>
+      <div data-for="review" id="rhud"><div id="rcoachbox"></div><div id="rprog"></div></div>
+    </div>
     <div class="under"><span id="evaltxt"></span><button id="flip" class="small">Flip board</button></div>
   </div>
   <div id="panel">
-    <section id="p-today">
-      <h2>Today's 15 minutes</h2>
-      <p id="syncmsg" class="muted"></p>
+    <section id="p-train">
       <div id="todaybody"></div>
-    </section>
-
-    <section id="p-openings" hidden>
-      <h2>Your openings</h2>
+      <p id="syncmsg" class="muted"></p>
+      <details class="fold" id="opfold"><summary>Your openings</summary>
       <p id="opdue"></p>
-      <div id="opwork"></div>
       <div id="opmine"></div>
       <div class="chips"><button data-side="all" aria-pressed="true">All</button><button data-side="w" aria-pressed="false">As White</button><button data-side="b" aria-pressed="false">As Black</button></div>
       <div id="booklist"></div>
+      </details>
+      <details class="fold" id="lesfold"><summary>Lessons</summary>
+      <p class="muted">One idea a day, picked from your weak spots. Each one points you to the right book.</p>
+      <div id="leslist"></div>
+      <details><summary>Add a lesson from your reading</summary>
+        <div class="form">
+          <label>Title <input id="ltitle"></label>
+          <label>Book <input id="lbook" placeholder="e.g. Logical Chess, game 3"></label>
+          <label>Notes <textarea id="ltext" rows="4" placeholder="What you learned, in your words"></textarea></label>
+          <label>Moves or position (optional) <textarea id="lmoves" rows="2" placeholder="1.e4 c6 2.d4 d5 ... or a FEN"></textarea></label>
+        </div>
+        <div class="btns"><button class="pri" id="lsave">Save lesson</button></div><p id="lmsg" class="muted"></p>
+      </details>
+      </details>
     </section>
 
     <section id="p-play" hidden>
@@ -219,16 +243,11 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
         <label>Level <select id="plevel"></select></label>
         <label>You play <select id="pcolor"><option value="w">White</option><option value="b">Black</option><option value="r">Random</option></select></label>
       </div>
-      <div class="btns"><button class="pri" id="pnew">New game</button><button id="pundo">Take back</button><button id="phint">Hint</button><button id="presign">Resign</button><button id="preview">Review this game</button></div>
-      <p id="pstatus"></p>
-      <p id="pprep" class="idea"></p>
       <p id="pmoves"></p>
     </section>
 
     <section id="p-review" hidden>
       <h2 id="rtitle">No game loaded yet</h2>
-      <div id="rcoachbox"></div>
-      <div id="rprog"></div>
       <svg id="rgraph" class="rgraph" height="80" role="img" aria-label="Who was winning through the game. Tap to jump to a move."></svg>
       <div id="rsum"></div>
       <div id="rkeys"></div>
@@ -263,20 +282,6 @@ footer{max-width:1240px;margin:10px auto 30px;padding:0 16px}
       </details>
     </section>
 
-    <section id="p-lessons" hidden>
-      <h2>Lessons</h2>
-      <p class="muted">One idea a day, in the order you chose: openings first, then hanging pieces, tactics and endgames. They point you to the right book for each stage.</p>
-      <div id="leslist"></div>
-      <details><summary>Add a lesson from your reading</summary>
-        <div class="form">
-          <label>Title <input id="ltitle"></label>
-          <label>Book <input id="lbook" placeholder="e.g. Logical Chess, game 3"></label>
-          <label>Notes <textarea id="ltext" rows="4" placeholder="What you learned, in your words"></textarea></label>
-          <label>Moves or position (optional) <textarea id="lmoves" rows="2" placeholder="1.e4 c6 2.d4 d5 ... or a FEN"></textarea></label>
-        </div>
-        <div class="btns"><button class="pri" id="lsave">Save lesson</button></div><p id="lmsg" class="muted"></p>
-      </details>
-    </section>
   </div>
 </main>
 <footer>
@@ -2548,7 +2553,7 @@ const PIECE = {k:'\u265A', q:'\u265B', r:'\u265C', b:'\u265D', n:'\u265E', p:'\u
 
 /* ---------- storage ---------- */
 const KEY = 'ibraheem-chess-trainer-v1';
-const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'today', sound:true, vib:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, ccGames:[], puz:{}, dismissed:[], days:{}, games:{w:0, d:0, l:0}, lastGame:null});
+const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'train', sound:true, vib:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, ccGames:[], puz:{}, dismissed:[], days:{}, games:{w:0, d:0, l:0}, lastGame:null});
 let S = blank(), storageOk = true;
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storageOk = false; }
 S.settings = Object.assign(blank().settings, S.settings);
@@ -2816,23 +2821,24 @@ function flipBoard() { board.orient = board.orient === 'w' ? 'b' : 'w'; board.re
 $('flip').onclick = flipBoard;
 
 /* ---------- tabs ---------- */
-let tab = 'today';
-const TABS = ['today', 'openings', 'play', 'review', 'insights', 'lessons'];
+let tab = 'train';
+const TABS = ['train', 'play', 'review', 'insights'];
+const busyTrain = () => !!(drill || study || build || PZ);
 function showTab(t) {
-  if (!TABS.includes(t)) t = 'today';
+  let sub = null;
+  if (['today', 'openings', 'lessons'].includes(t)) { sub = t; t = 'train'; }
+  if (!TABS.includes(t)) t = 'train';
+  const same = t === tab;
   if (tab === 'review' && t !== 'review') stopLive();
-  if (tab === 'openings' && t !== 'openings') { drill = null; study = null; build = null; drillQueue = []; }
-  if (t !== 'today') PZ = null;
+  if (tab === 'train' && t !== 'train') { drill = null; study = null; build = null; drillQueue = []; PZ = null; SESSION = null; }
   if (IG.running && !QUIET_TABS.includes(t)) IG.stop = true;
-  board.canMove = () => false; board.onMove = null;
   tab = t; S.settings.lastTab = t; save();
   for (const x of TABS) { $('p-' + x).hidden = x !== t; $('t-' + x).setAttribute('aria-selected', x === t); }
-  board.arrows = [];
-  if (t === 'today') renderToday();
-  if (t === 'openings') { if (!drill && !study && !build) idleOpenings(); renderBook(); }
+  document.querySelectorAll('#hud>[data-for]').forEach(e => { e.hidden = e.dataset.for !== t; });
+  if (!(same && t === 'train' && busyTrain())) { board.canMove = () => false; board.onMove = null; board.arrows = []; }
+  if (t === 'train') { renderToday(); renderBook(); renderLessons(); if (sub === 'openings') $('opfold').open = true; if (sub === 'lessons') $('lesfold').open = true; }
   if (t === 'play') resumePlay();
   if (t === 'review') resumeReview();
-  if (t === 'lessons') renderLessons();
   if (t === 'insights') renderInsights();
   updNav();
 }
@@ -2855,26 +2861,58 @@ function todayLesson() {
   }
   return all.find(l => !S.lessonsDone[l.id]) || null;
 }
+let SESSION = null;
+const STEPN = {drill:'Drills', puz:'Puzzles', lesson:'Lesson'};
+function sessionSteps() { const st = []; if (active().some(isDue)) st.push('drill'); if (duePuzzles().length) st.push('puz'); if (todayLesson() && !dayStat().lessons) st.push('lesson'); return st; }
+function sessionBar() { return SESSION ? '<div class="sbar">' + SESSION.steps.map((x, i) => '<span class="' + (i < SESSION.i ? 'done' : i === SESSION.i ? 'on' : '') + '">' + STEPN[x] + '</span>').join('') + '</div>' : ''; }
+function startSession() {
+  const steps = sessionSteps(); if (!steps.length) return;
+  SESSION = {steps, i:0}; runStep();
+}
+function runStep() {
+  window.scrollTo({top:0, behavior:'smooth'});
+  const st = SESSION && SESSION.steps[SESSION.i];
+  if (!SESSION) return;
+  if (!st) return sessionDone();
+  if (st === 'drill') { startDueDrills(5); if (!drill) return sessionNext(); }
+  if (st === 'puz') { startPuzzles(); if (!PZ) return sessionNext(); }
+  if (st === 'lesson') { const l = todayLesson(); if (!l) return sessionNext(); showLessonHud(l); }
+}
+function sessionNext() { if (!SESSION) return; drill = null; PZ = null; SESSION.i++; runStep(); }
+function sessionDone() {
+  SESSION = null; drill = null; PZ = null; drillQueue = [];
+  board.canMove = () => false; board.onMove = null; board.arrows = []; board.orient = 'w'; board.set(new Chess());
+  $('opwork').innerHTML = '<div class="card"><div class="rcoach" style="box-shadow:none;padding:0;border:0">' + ALIEN_SM() + '<div><b>That\'s today\'s training done.</b><p>Nice work. A game against the engine, or a look back at one of your games, would round it off.</p><div class="btns"><button class="pri" id="sdplay">Play a game</button><button id="sdrev">Review a game</button><button id="sdx">Close</button></div></div></div></div>';
+  $('sdplay').onclick = () => showTab('play'); $('sdrev').onclick = () => showTab('review'); $('sdx').onclick = () => { $('opwork').innerHTML = ''; };
+  renderToday(); renderStrip();
+}
+function showLessonHud(l) {
+  drill = null; PZ = null; study = null; build = null;
+  board.canMove = () => false; board.onMove = null; board.arrows = []; clearEval();
+  const c = new Chess(); let last = null;
+  if (l.fen) c.load(l.fen); else for (const m of parseMoves(l.moves)) last = c.move(m, {sloppy:true}) || last;
+  board.orient = l.fen ? l.fen.split(' ')[1] : 'w'; board.noAnim = true; board.set(c, last);
+  $('opwork').innerHTML = '<div class="card">' + sessionBar() + '<b>' + esc(l.title) + '</b>' + (l.book ? ' <span class="muted">· ' + esc(l.book) + '</span>' : '') + (LESSON_WHY ? '<p class="muted">' + esc(LESSON_WHY) + '</p>' : '') + (l.text || []).map(p => '<p>' + esc(p) + '</p>').join('') +
+    '<div class="btns"><button class="pri" id="lhdone">' + (SESSION ? 'Done, finish today' : 'Mark done') + '</button>' + '<button id="lhx">Close</button></div></div>';
+  $('lhdone').onclick = () => { if (!S.lessonsDone[l.id]) { S.lessonsDone[l.id] = today(); dayStat().lessons++; save(); } if (SESSION) sessionNext(); else { $('opwork').innerHTML = ''; renderToday(); } renderLessons(); };
+  $('lhx').onclick = () => { SESSION = null; $('opwork').innerHTML = ''; renderToday(); };
+}
 function renderToday() {
-  if (PZ) return;
-  board.canMove = () => false; board.onMove = null; board.arrows = [];
-  board.orient = 'w'; clearEval(); board.set(new Chess());
+  if (!busyTrain() && !SESSION) { board.canMove = () => false; board.onMove = null; board.arrows = []; board.orient = 'w'; clearEval(); board.set(new Chess()); }
   const due = active().filter(isDue), weakDue = due.filter(l => LS[l.id] && LS[l.id].left).length, ds = dayStat(), les = todayLesson();
-  const pz = duePuzzles(), checked = IG.games.some(g => S.insight[g.id]);
-  const step = (done, title, body, btn, act) => '<li class="' + (done ? 'done' : '') + '"><div><b>' + title + '</b><p>' + body + '</p></div>' + (btn ? '<button data-act="' + act + '">' + btn + '</button>' : '') + '</li>';
-  $('todaybody').innerHTML = '<ol class="plan">' +
-    step(ds.drills > 0, 'Drill your openings', due.length ? due.length + ' line' + (due.length > 1 ? 's are' : ' is') + ' due' + (weakDue ? ', starting with ' + weakDue + ' you went wrong in during real games.' : '.') : 'Nothing due. Lines you know well come back in a few days.', due.length ? 'Start' : '', 'drill') +
-    step((ds.puzzles || 0) > 0, 'Puzzles from your games', pz.length ? Math.min(3, pz.length) + ' positions where you went wrong. Find the better move.' : !S.settings.user || !IG.games.length ? 'Add your Chess.com username in Insights to get these.' : checked ? 'All caught up. New ones come from your next games.' : 'They appear once Stockfish has checked a few of your games.', pz.length ? 'Solve' : '', 'puz') +
-    step(!!ds.lessons, 'One idea', les ? esc(les.title) + (les.book ? ' <span class="muted">· ' + esc(les.book) + '</span>' : '') + (LESSON_WHY ? '<br><span class="muted">' + esc(LESSON_WHY) + '</span>' : '') : 'All lessons done. More are coming.', les ? 'Open' : '', 'lesson') +
-    step(ds.games > 0 || ds.reviews > 0, 'Play or review a game', 'One game against the engine at level ' + S.settings.level + ', or look back at one of your Chess.com games.', 'Play', 'play') +
-    '</ol>' + (storageOk ? '' : '<p class="warn">This browser isn\'t letting the page save. Your progress will reset when you close it. Use Backup to keep a copy.</p>');
-  $('todaybody').querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
-    const a = b.dataset.act;
-    if (a === 'drill') { showTab('openings'); startDueDrills(); }
-    if (a === 'puz') startPuzzles();
-    if (a === 'lesson') { showTab('lessons'); openLesson(les.id); }
-    if (a === 'play') showTab('play');
-  });
+  const pz = duePuzzles(), checked = IG.games.some(g => S.insight[g.id]), steps = sessionSteps();
+  const chip = (done, t) => '<span class="' + (done ? 'done' : '') + '">' + (done ? '✓ ' : '') + t + '</span>';
+  let h = '<div class="startcard"><h2>' + (steps.length ? 'Today\'s training' : 'All done for today') + '</h2><p class="muted">' +
+    (steps.length ? 'About 15 minutes. One tap and I\'ll walk you through it.' : 'Come back tomorrow, or play a game now.') + '</p><div class="steps">' +
+    chip(ds.drills > 0 && !due.length, due.length ? Math.min(5, due.length) + ' opening drills' + (weakDue ? ' (' + weakDue + ' from your games)' : '') : 'Drills') +
+    chip((ds.puzzles || 0) > 0 && !pz.length, pz.length ? Math.min(3, pz.length) + ' puzzles from your games' : 'Puzzles') +
+    chip(!!ds.lessons, les && !ds.lessons ? 'Lesson: ' + esc(les.title) : 'Lesson') + '</div>' +
+    (steps.length ? '<button class="pri go" id="tstart">' + (SESSION ? 'Keep going' : 'Start') + '</button>' : '<button class="pri go" id="tplay">Play a game</button>') + '</div>';
+  if (!pz.length && !checked) h += '<p class="muted">' + (!S.settings.user || !IG.games.length ? 'Add your Chess.com username in Insights to get puzzles from your own games.' : 'Puzzles from your games appear once Stockfish has checked a few of them.') + '</p>';
+  if (!storageOk) h += '<p class="warn">This browser isn\'t letting the page save. Your progress will reset when you close it. Use Backup to keep a copy.</p>';
+  $('todaybody').innerHTML = h;
+  if ($('tstart')) $('tstart').onclick = () => { if (SESSION) runStep(); else startSession(); };
+  if ($('tplay')) $('tplay').onclick = () => showTab('play');
 }
 
 /* ---------- openings: drill, study, build ---------- */
@@ -2914,13 +2952,15 @@ function renderBook() {
 document.querySelectorAll('[data-side]').forEach(b => b.onclick = () => { sideFilter = b.dataset.side; document.querySelectorAll('[data-side]').forEach(x => x.setAttribute('aria-pressed', x === b)); renderBook(); });
 
 let drillQueue = [];
-function startDueDrills() {
+function startDueDrills(limit) {
   const lk = l => (LS[l.id] && LS[l.id].left) || 0;
   drillQueue = active().filter(isDue).sort((a, b) => lk(b) - lk(a) || ((prog(a.id).due || '') < (prog(b.id).due || '') ? -1 : 1));
+  if (limit) drillQueue = drillQueue.slice(0, limit);
   if (drillQueue.length) startDrill(drillQueue.shift());
 }
 function ideaBox(l) { return '<div class="idea"><p><b>Idea.</b> ' + esc(l.idea || '') + '</p><p><b>Your goal.</b> ' + esc(l.goal || '') + '</p>' + (l.watch ? '<p><b>Watch out.</b> ' + esc(l.watch) + '</p>' : '') + '</div>'; }
 function startDrill(l) {
+  window.scrollTo({top:0, behavior:'smooth'});
   study = null; build = null; updNav();
   drill = {line:l, ply:0, mistakes:0, tries:0, chess:new Chess(), msg:'', done:false};
   board.orient = l.side; board.arrows = []; clearEval();
@@ -2933,15 +2973,16 @@ function startDrill(l) {
 function drillRender() {
   const d = drill; if (!d) return;
   const l = d.line, total = l.sans.length;
-  $('opwork').innerHTML = '<div class="card"><div class="row"><b>' + esc(l.name) + '</b><span class="muted">' + Math.min(d.ply, total) + ' / ' + total + ' moves</span></div>' +
+  $('opwork').innerHTML = '<div class="card">' + sessionBar() + '<div class="row"><b>' + esc(l.name) + '</b><span class="muted">' + Math.min(d.ply, total) + ' / ' + total + ' moves</span></div>' +
     '<div class="bar"><i style="width:' + (100 * Math.min(d.ply, total) / total) + '%"></i></div>' +
     '<p class="msg">' + d.msg + '</p>' +
-    (d.done ? ideaBox(l) + '<div class="btns">' + (drillQueue.length ? '<button class="pri" id="dnext">Next line (' + drillQueue.length + ' left)</button>' : '') + '<button id="dagain">Again</button><button id="dstop">Done</button></div>'
+    (d.done ? '<div class="btns">' + (drillQueue.length ? '<button class="pri" id="dnext">Next line (' + drillQueue.length + ' left)</button>' : SESSION ? '<button class="pri" id="dsess">Next: ' + (STEPN[SESSION.steps[SESSION.i + 1]] || 'finish') + '</button>' : '') + '<button id="dagain">Again</button><button id="dstop">' + (SESSION ? 'Stop for today' : 'Done') + '</button></div><details><summary>The idea behind this line</summary>' + ideaBox(l) + '</details>'
       : '<div class="btns"><button id="dhint">Show me</button><button id="dskip">Skip line</button><button id="dstop">Stop</button></div>') + '</div>';
   const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
   on('dhint', () => { const exp = expected(); if (exp) { d.mistakes++; board.arrows = [{from:exp.from, to:exp.to, cls:'good'}]; board.render(); } });
-  on('dskip', () => { drill = null; drillQueue.length ? startDrill(drillQueue.shift()) : stopOpenings(); });
-  on('dstop', stopOpenings);
+  on('dskip', () => { drill = null; drillQueue.length ? startDrill(drillQueue.shift()) : SESSION ? sessionNext() : stopOpenings(); });
+  on('dstop', () => { SESSION = null; stopOpenings(); renderToday(); });
+  on('dsess', sessionNext);
   on('dnext', () => startDrill(drillQueue.shift()));
   on('dagain', () => startDrill(d.line));
 }
@@ -2988,6 +3029,7 @@ function drillFinish() {
 }
 
 function startStudy(l) {
+  window.scrollTo({top:0, behavior:'smooth'});
   drill = null; build = null; study = {line:l, ply:0};
   updNav();
   board.orient = l.side; board.canMove = () => false; board.onMove = null; clearEval();
@@ -3011,6 +3053,7 @@ function studyRender() {
 }
 
 function startBuild() {
+  window.scrollTo({top:0, behavior:'smooth'});
   drill = null; study = null; updNav(); build = {chess:new Chess(), side:'w'};
   board.orient = 'w'; board.arrows = []; clearEval();
   board.canMove = () => !!build; board.onMove = m => { const mv = build.chess.move(m); if (mv) { board.set(build.chess, mv); fx(mv, build.chess); buildRender(); } };
@@ -3331,11 +3374,11 @@ function live(c) {
 function stopLive() { clearTimeout(liveTimer); if (engine) engine.stop(); }
 $('rlive').onchange = e => { R.live = e.target.checked; if (!R.live) { stopLive(); $('rline').textContent = ''; } reviewRender(); };
 function navStep(k) {
-  if (tab === 'openings' && study) { const n = study.line.sans.length; study.ply = k === 'first' ? 0 : k === 'last' ? n : Math.max(0, Math.min(n, study.ply + (k === 'next' ? 1 : -1))); studyRender(); return; }
+  if (tab === 'train' && study) { const n = study.line.sans.length; study.ply = k === 'first' ? 0 : k === 'last' ? n : Math.max(0, Math.min(n, study.ply + (k === 'next' ? 1 : -1))); studyRender(); return; }
   if (tab !== 'review' || R.retry) return;
   R.ply = k === 'first' ? 0 : k === 'last' ? R.sans.length : Math.max(0, Math.min(R.sans.length, R.ply + (k === 'next' ? 1 : -1))); reviewRender();
 }
-function updNav() { $('navrow').hidden = !(tab === 'review' || (tab === 'openings' && !!study)); }
+function updNav() { $('navrow').hidden = !(tab === 'review' || (tab === 'train' && !!study)); }
 $('rfirst').onclick = () => navStep('first'); $('rprev').onclick = () => navStep('prev'); $('rnext').onclick = () => navStep('next'); $('rlast').onclick = () => navStep('last');
 $('rflip').onclick = () => { flipBoard(); };
 document.addEventListener('keydown', e => {
@@ -3702,7 +3745,8 @@ function renderInsights() {
   if (fx3.length) h += '<div class="card"><h4 style="margin-top:0">Zib\'s top fixes</h4>' + fx3.map((f, i) => '<div class="fix"><span class="big">' + f.n + '</span><b>' + esc(f.title) + '</b><p>' + esc(f.tip) + '</p>' + (f.act ? '<button data-fix="' + i + '">' + (f.act === 'puz' ? 'Practise with puzzles' : 'Drill it') + '</button>' : '') + '</div>').join('') + '</div>';
   // trends
   if (tr) h += '<div class="card"><h4 style="margin-top:0">Last 10 games against the 10 before</h4><div class="trend">' + tr.map(t => { const d = t.now - t.was, good = d * t.good >= 0, f = v => t.dp ? v.toFixed(1) : Math.round(v); return '<div><span>' + t.k + '</span><b>' + f(t.now) + t.unit + '</b><span class="' + (Math.abs(d) < .05 ? '' : good ? 'up' : 'down') + '">' + (Math.abs(d) < .05 ? 'no change' : (d > 0 ? '▲ ' : '▼ ') + f(Math.abs(d)) + t.unit) + '</span></div>'; }).join('') + '</div></div>';
-  // hero numbers
+  // everything below folds away
+  h += '<details class="card more" id="insmore"' + (IG.more ? ' open' : '') + '><summary>More stats</summary>';
   h += '<div class="card hero">' + (X.length ? ring(Math.round(X.reduce((t, x) => t + (x.a.acc || 0), 0) / X.length), 'accuracy') : ring(Math.round(100 * (r.w + r.d / 2) / (list.length || 1)), 'score')) +
     '<div class="kpis"><div><b>' + list.length + '</b><span>games</span></div>' +
     (last && IG.tc ? '<div><b>' + last.myR + '</b><span>' + (first ? (last.myR - first.myR >= 0 ? '+' : '') + (last.myR - first.myR) + ' overall' : 'rating') + '</span></div>' : '<div><b>' + score(r) + '</b><span>score</span></div>') +
@@ -3733,10 +3777,12 @@ function renderInsights() {
   h += '<details class="card"><summary>All the numbers</summary><table class="stack"><thead><tr><th>Month</th><th>Games</th><th>Score</th><th>Rating at end</th><th>Accuracy</th><th>Blunders a game</th></tr></thead><tbody>' +
     months.map(([m, gs]) => { const a = anAgg(gs), rr = gs.find(g => g.rated); return '<tr><td>' + m + '</td><td>' + gs.length + '</td><td>' + score(rec(gs)) + '</td><td>' + (IG.tc && rr ? rr.myR : '-') + '</td><td>' + (a && a.acc !== null ? a.acc + '%' : '-') + '</td><td>' + (a ? a.bl : '-') + '</td></tr>'; }).join('') + '</tbody></table>' +
     '<table class="stack"><tbody><tr><td>As White</td><td>' + recTxt(cw) + ', score ' + score(cw) + '</td></tr><tr><td>As Black</td><td>' + recTxt(cb) + ', score ' + score(cb) + '</td></tr><tr><td>Your wins came by</td><td>' + ends('w') + '</td></tr><tr><td>Your losses came by</td><td>' + ends('l') + '</td></tr></tbody></table></details>';
+  h += '</details>';
   el.innerHTML = h;
+  $('insmore').ontoggle = () => { IG.more = $('insmore').open; if (IG.more && $('inschart')) drawChart(rated); };
   el.querySelectorAll('[data-tc]').forEach(b => b.onclick = () => { IG.tc = b.dataset.tc; IG.fi = 0; renderInsights(); });
   el.querySelectorAll('[data-ex]').forEach(a => a.onclick = () => { const x = IG.ex[+a.dataset.ex]; loadReview(x.g.sans, null, {me:x.g.me, title:'vs ' + x.g.opp + ', ' + dstr(x.g.date), url:x.g.url, ply:x.e.ply + 1, gid:x.g.id}); showTab('review'); });
-  el.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { const f = fx3[+b.dataset.fix]; if (f.act === 'puz') { showTab('today'); startPuzzles(); } else if (f.act && f.act.startsWith('drill:')) { const l = ALL.find(x => x.id === f.act.slice(6)); showTab('openings'); if (l) { drillQueue = []; startDrill(l); } } window.scrollTo({top:0, behavior:'smooth'}); });
+  el.querySelectorAll('[data-fix]').forEach(b => b.onclick = () => { const f = fx3[+b.dataset.fix]; if (f.act === 'puz') { showTab('train'); startPuzzles(); } else if (f.act && f.act.startsWith('drill:')) { const l = ALL.find(x => x.id === f.act.slice(6)); showTab('train'); if (l) { drillQueue = []; startDrill(l); } } window.scrollTo({top:0, behavior:'smooth'}); });
   $('insgo').onclick = runInsights; $('insstop').onclick = () => { IG.stop = true; };
   if ($('inschart')) drawChart(rated);
   IG.find = findings(list); coachShow();
@@ -3841,9 +3887,8 @@ async function syncGames(u, full, onProg) {
 }
 function setSync(t) { const e = $('syncmsg'); if (e) e.textContent = t; }
 function refreshViews() {
-  if (tab === 'today' && !PZ) renderToday();
+  if (tab === 'train') { renderToday(); if (!study && !build) renderBook(); }
   if (tab === 'insights' && !IG.running) renderInsights();
-  if (tab === 'openings' && !drill && !study && !build) renderBook();
   renderStrip();
 }
 async function autoSync() {
@@ -3859,7 +3904,7 @@ async function autoSync() {
   }
   autoCheck();
 }
-const QUIET_TABS = ['today', 'insights', 'lessons'];
+const QUIET_TABS = ['train', 'insights'];
 async function autoCheck() {
   if (!engine || IG.running) return;
   try { await engine.ready; } catch (e) { return; }
@@ -3930,6 +3975,7 @@ function renderPersonalBook() {
   el.querySelectorAll('[data-sx]').forEach(b => b.onclick = () => { S.dismissed.push(sug[+b.dataset.sx].key); save(); renderPersonalBook(); });
   el.querySelectorAll('[data-sb]').forEach(b => b.onclick = async () => {
     const c = sug[+b.dataset.sb]; if (!engine) return;
+    IG.stop = true;
     el.querySelectorAll('button').forEach(x => x.disabled = true);
     const sans = await buildSuggested(c, (n, t) => { $('sugmsg').textContent = 'Stockfish is building the line: move ' + n + ' of ' + t + '...'; });
     const last = moveLabel(c.prefix.length - 1, c.prefix[c.prefix.length - 1]);
@@ -3957,6 +4003,7 @@ function allPuzzles() {
 }
 function duePuzzles() { return allPuzzles().filter(p => { const s = S.puz[p.id]; return !s || s.due <= today(); }); }
 function startPuzzles() {
+  window.scrollTo({top:0, behavior:'smooth'});
   const list = duePuzzles().slice(0, 3);
   if (!list.length) return;
   PZ = {list, i:0}; puzShow();
@@ -3972,12 +4019,12 @@ function puzShow() {
 }
 function puzRender(msg) {
   const n = PZ.list.length;
-  $('todaybody').innerHTML = '<div class="card"><div class="row"><b>Puzzle ' + (PZ.i + 1) + ' of ' + n + ': ' + (PZ.p.g.me === 'w' ? 'White' : 'Black') + ' to move</b><span class="muted">from your games</span></div><div class="bar"><i style="width:' + 100 * (PZ.i + (PZ.solved ? 1 : 0)) / n + '%"></i></div>' +
-    '<p class="msg">' + msg + '</p><div class="btns">' + (PZ.solved ? (PZ.i + 1 < n ? '<button class="pri" id="pznext">Next puzzle</button>' : '<button class="pri" id="pzdone">Done</button>') + '<button id="pzgame">See the game</button>' : '<button id="pzhint">Show me</button><button id="pzquit">Back to today</button>') + '</div></div>';
+  $('opwork').innerHTML = '<div class="card">' + sessionBar() + '<div class="row"><b>Puzzle ' + (PZ.i + 1) + ' of ' + n + ': ' + (PZ.p.g.me === 'w' ? 'White' : 'Black') + ' to move</b><span class="muted">from your games</span></div><div class="bar"><i style="width:' + 100 * (PZ.i + (PZ.solved ? 1 : 0)) / n + '%"></i></div>' +
+    '<p class="msg">' + msg + '</p><div class="btns">' + (PZ.solved ? (PZ.i + 1 < n ? '<button class="pri" id="pznext">Next puzzle</button>' : '<button class="pri" id="pzdone">' + (SESSION ? 'Next: ' + (STEPN[SESSION.steps[SESSION.i + 1]] || 'finish') : 'Done') + '</button>') + '<button id="pzgame">See the game</button>' : '<button id="pzhint">Show me</button><button id="pzquit">Stop</button>') + '</div></div>';
   const on = (id, f) => { const e = $(id); if (e) e.onclick = f; };
   on('pznext', () => { PZ.i++; puzShow(); });
-  on('pzdone', () => { PZ = null; renderToday(); });
-  on('pzquit', () => { PZ = null; renderToday(); });
+  on('pzdone', () => { PZ = null; if (SESSION) sessionNext(); else { $('opwork').innerHTML = ''; renderToday(); } });
+  on('pzquit', () => { PZ = null; SESSION = null; $('opwork').innerHTML = ''; renderToday(); });
   on('pzhint', () => { PZ.failed = true; const m = new Chess(PZ.chess.fen()).move(PZ.p.e.best, {sloppy:true}); if (m) { board.arrows = [{from:m.from, to:m.to, cls:'good'}]; board.render(); } });
   on('pzgame', () => { const p = PZ.p; PZ = null; loadReview(p.g.sans, null, {me:p.g.me, title:'vs ' + p.g.opp + ', ' + dstr(p.g.date), url:p.g.url, ply:p.e.ply}); showTab('review'); });
 }
@@ -4011,7 +4058,7 @@ function weakness() {
 rebuildLines();
 loadStoredGames();
 renderStrip();
-showTab(S.settings.lastTab || 'today');
+showTab(S.settings.lastTab || 'train');
 setTimeout(() => { engine = new Engine(); setTimeout(autoSync, 1500); }, 50);
 }
 
