@@ -2793,6 +2793,39 @@ const CATALOGUE = [
 ]
 },
 {
+"id": "alien",
+"name": "Alien Gambit (vs Caro-Kann)",
+"theme": "gambit",
+"club": 2,
+"diff": "easy",
+"moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6 6.Nxf7 Kxf7 7.Nf3 Bf5 8.Ne5+ Kg8 9.Bc4+ e6 10.g4 Be4 11.f3",
+"ideas": [
+"Give the g5 knight on f7 to drag Black's king out and stop it castling.",
+"Checks with Ne5+ and Bc4+ keep Black busy, then g4 and h4 chase the f5 bishop.",
+"Stockfish says it doesn't work (Black is clearly better), so it's a surprise weapon for blitz."
+],
+"plan": "Nf3, Ne5+ and Bc4+ or Bd3, then Qf3 or Qh5, castle and bring the rooks. Hunt the king on the light squares.",
+"trap": "7...Bg4? 8.Ne5+ forks the king and bishop, and White wins the piece back. As a Caro-Kann player yourself: taking the knight is fine, just answer the checks with ...Kg8 and ...e6, then trade queens.",
+"for": "w",
+"vars": [
+{
+"name": "7...Bg4?, the trap",
+"moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6 6.Nxf7 Kxf7 7.Nf3 Bg4 8.Ne5+ Kg8 9.Nxg4 Nxg4 10.Qxg4",
+"note": "The bishop is lost to the fork, so White has the piece back and the better position."
+},
+{
+"name": "7...e6, the calm defence",
+"moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng5 h6 6.Nxf7 Kxf7 7.Nf3 e6 8.Bd3 Nbd7 9.O-O Bd6 10.Re1",
+"note": "Point the bishop at the king, then look for Ne5+ and Qh5+."
+},
+{
+"name": "Black avoids it with 4...Bf5",
+"moves": "1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6",
+"note": "No gambit here: it becomes the normal Classical Caro-Kann."
+}
+]
+},
+{
 "id": "qg",
 "name": "Queen's Gambit",
 "theme": "positional",
@@ -3119,6 +3152,34 @@ const CATALOGUE = [
 "vars": []
 },
 {
+"id": "elephant",
+"name": "Elephant Gambit",
+"theme": "gambit",
+"club": 2,
+"diff": "easy",
+"moves": "1.e4 e5 2.Nf3 d5 3.exd5 e4 4.Qe2 Nf6 5.d3 Be7 6.dxe4 O-O",
+"ideas": [
+"Hit back in the centre on move 2 instead of defending e5.",
+"Give a pawn or two for fast development and open lines toward White's king.",
+"Risky: if White knows it, Black is just worse. Best as a surprise in fast games."
+],
+"plan": "Develop fast, castle, put a rook on e8 against the white queen and king, and win the d5 pawn back with ...Nxd5.",
+"trap": "3.Nxe5 Bd6 4.d4 dxe4 5.Bc4 hits f7, so keep an eye on Bxf7+ and Qh5 tricks before grabbing more.",
+"for": "b",
+"vars": [
+{
+"name": "Paulsen, 3...Bd6",
+"moves": "1.e4 e5 2.Nf3 d5 3.exd5 Bd6 4.d4 e4 5.Ne5 Nf6 6.Nc3 O-O 7.Be2",
+"note": "Black gives the pawn and builds an attack behind the e4 pawn."
+},
+{
+"name": "White takes on e5",
+"moves": "1.e4 e5 2.Nf3 d5 3.Nxe5 Bd6 4.d4 dxe4 5.Bc4 Bxe5 6.dxe5 Qxd1+ 7.Kxd1",
+"note": "Queens come off early. White keeps a small edge."
+}
+]
+},
+{
 "id": "kid",
 "name": "King's Indian Defence",
 "theme": "counter",
@@ -3314,7 +3375,7 @@ const PIECE = {k:'\u265A', q:'\u265B', r:'\u265C', b:'\u265D', n:'\u265E', p:'\u
 
 /* ---------- storage ---------- */
 const KEY = 'ibraheem-chess-trainer-v1';
-const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'train', sound:true, vib:true, depth:'normal', lv12:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, ccGames:[], puz:{}, dismissed:[], days:{}, games:{w:0, d:0, l:0}, lastGame:null});
+const blank = () => ({v:1, settings:{level:3, color:'w', user:'', lastTab:'train', sound:true, vib:true, depth:'normal', lv12:true, prHints:true}, progress:{}, custom:[], hidden:[], lessonsDone:{}, customLessons:[], insight:{}, ccGames:[], puz:{}, dismissed:[], days:{}, games:{w:0, d:0, l:0}, lastGame:null});
 let S = blank(), storageOk = true;
 try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(blank(), JSON.parse(raw)); } catch (e) { storageOk = false; }
 S.settings = Object.assign(blank().settings, S.settings);
@@ -4889,6 +4950,7 @@ function posName(sans) {
 
 /* ---------- practice board ---------- */
 let PR = null;
+if (S.settings.prHints === undefined) S.settings.prHints = true;
 const PR_DEPTH = () => ({fast:10, normal:13, deep:16}[S.settings.depth || 'normal']);
 function startPractice(o = {}) {
   drill = null; study = null; build = null; PZ = null; SESSION = null; drillQueue = [];
@@ -4932,6 +4994,7 @@ async function prEval() {
   const get = async f => { const k = f.split(' ').slice(0, 4).join(' '); if (PR.ev[k] === undefined) { const r = await engine.analyse(f, {depth:PR_DEPTH()}); if (!r || !r.lines.length) return null; PR.ev[k] = {cp:r.lines[0].cp, mate:r.lines[0].mate, best:r.best}; } return PR.ev[k]; };
   const now = await get(fen); if (!PR || gen !== PR.gen || !now) return;
   setEval(now.cp, now.mate);
+  if (S.settings.prHints && !board.arrows.length) prAutoHint();
   if (last && !last.book) {
     const was = await get(last.fenBefore); if (!PR || gen !== PR.gen || !was) return;
     const s = last.fenBefore.split(' ')[1] === 'w' ? 1 : -1, d = Math.max(0, winP(s * was.cp) - winP(s * now.cp));
@@ -4970,7 +5033,7 @@ function prRender() {
   let x = '<div class="card"><div class="row"><b>' + esc(PR.title || posName(h)) + '</b><span class="muted">' + (PR.side === 'both' ? 'you play both sides' : 'you play ' + (PR.side === 'w' ? 'White' : 'Black')) + '</span></div>';
   if (PR.title) x += '<p class="muted" style="margin:2px 0">' + esc(posName(h)) + '</p>';
   x += '<p class="prmsg">' + (PR.thinking ? 'Thinking…' : PR.msg || (h.length ? '' : PR.side === 'both' ? 'Make a move for either side, or tap one of the main moves below.' : 'Your move.')) + '</p>';
-  if (mine && fn.length) x += '<p class="muted">Your move. Tap Hint if you\'re stuck.</p>';
+  if (mine && fn.length && !S.settings.prHints) x += '<p class="muted">Your move. Turn hints on if you\'re stuck.</p>';
   if (showKids.length && !PR.thinking) {
     x += '<div class="pkids"><span class="muted">Main moves here:</span>' + showKids.slice(0, 6).map(k => {
       const nm = posName(h.concat(k.san)), inF = fn.includes(k.san);
@@ -4978,7 +5041,8 @@ function prRender() {
     }).join('') + '</div>';
   } else if (!PR.thinking && !mine && PR.side === 'both') x += '<p class="muted">No book moves here. Play on: Stockfish will judge each move.</p>';
   if (h.length) x += '<p class="pmoves">' + list + '</p>';
-  x += '<div class="btns"><button id="prback"' + (h.length ? '' : ' disabled') + '>Back</button>' + (mine || PR.side === 'both' ? '<button id="prhint">Hint</button>' : '') + '<button id="prflip">Flip</button><button id="prreset">Restart</button><button id="prsave"' + (h.length ? '' : ' disabled') + '>Save as my line</button><button id="prx">Close</button></div>';
+  x += '<div class="btns"><button id="prback"' + (h.length ? '' : ' disabled') + '>Back</button>' +  + '<button id="prflip">Flip</button><button id="prreset">Restart</button><button id="prsave"' + (h.length ? '' : ' disabled') + '>Save as my line</button><button id="prx">Close</button></div>';
+  x += '<div class="chips" style="margin-top:6px"><span class="muted">Hints:</span><button id="prhints" aria-pressed="' + !!S.settings.prHints + '">' + (S.settings.prHints ? 'On' : 'Off') + '</button></div>';
   x += '<div class="chips" style="margin-top:6px"><span class="muted">You play:</span>' + [['both', 'Both sides'], ['w', 'White'], ['b', 'Black']].map(([k, n]) => '<button data-pside="' + k + '" aria-pressed="' + (PR.side === k) + '">' + n + '</button>').join('') + '</div>';
   if (PR.saving) x += '<div class="form" style="margin-top:8px"><label>Name <input id="prname" value="' + esc(posName(h)) + '"></label></div><div class="btns"><button class="pri" id="prsw">Save for White</button><button class="pri" id="prsb">Save for Black</button></div>';
   x += '</div>';
@@ -4991,12 +5055,8 @@ function prRender() {
     if (PR.side !== 'both' && PR.chess.turn() !== PR.side && PR.chess.history().length) PR.chess.undo();
     PR.msg = ''; PR.last = null; PR.endSaid = false; board.arrows = []; const hh = PR.chess.history({verbose:true}); board.noAnim = true; board.set(PR.chess, hh[hh.length - 1]); prRender(); prEval();
   });
-  on('prhint', () => {
-    const f = prFocusNext(), k = prKids(), san = f[0] || (k[0] && k[0].san), ev = PR.ev[fkey(PR.chess)];
-    let m = san ? new Chess(PR.chess.fen()).move(san) : null;
-    if (!m && ev && ev.best) m = {from:ev.best.slice(0, 2), to:ev.best.slice(2, 4)};
-    if (m) { board.arrows = [{from:m.from, to:m.to, cls:'good'}]; board.render(); }
-  });
+  on('prhints', () => { S.settings.prHints = !S.settings.prHints; save(); prRender(); });
+  prAutoHint();
   on('prflip', () => { board.orient = board.orient === 'w' ? 'b' : 'w'; board.render(); });
   on('prreset', () => startPractice({side:PR.side, focus:PR.focus, title:PR.title, cat:PR.cat}));
   on('prsave', () => { PR.saving = !PR.saving; prRender(); });
@@ -5007,6 +5067,19 @@ function prRender() {
   };
   on('prsw', () => saveAs('w')); on('prsb', () => saveAs('b'));
   on('prx', () => { PR = null; idleOpenings(); renderToday(); });
+}
+
+function prAutoHint() {
+  // hints on: always show the book move for the side you play; hints off: never show one
+  board.arrows = [];
+  const yours = PR.side === 'both' || PR.chess.turn() === PR.side;
+  if (S.settings.prHints && yours && !PR.thinking && !PR.chess.game_over()) {
+    const f = prFocusNext(), k = prKids(), san = f[0] || (k[0] && k[0].san), ev = PR.ev[fkey(PR.chess)];
+    let m = san ? new Chess(PR.chess.fen()).move(san) : null;
+    if (!m && ev && ev.best) m = {from:ev.best.slice(0, 2), to:ev.best.slice(2, 4)};
+    if (m) board.arrows = [{from:m.from, to:m.to, cls:'good'}];
+  }
+  board.render();
 }
 
 /* ---------- catalogue ---------- */
