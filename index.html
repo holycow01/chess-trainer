@@ -4904,6 +4904,7 @@ const MY_OPENINGS = new Set(['ruy', 'scotch', 'fourknights', 'opensicilian', 'ca
 const CAT = CATALOGUE.map(o => Object.assign({}, o, {sans:parseMoves(o.moves), vars:o.vars.map(v => Object.assign({}, v, {sans:parseMoves(v.moves)}))}));
 const BASE_NAMES = {
   'e4':'King\'s pawn opening', 'e4 e5':'Open Game', 'e4 e5 Nf3':'King\'s Knight Opening', 'e4 e5 Nf3 Nc6':'King\'s Knight Opening',
+  'e4 c6':'Caro-Kann Defence', 'e4 e6':'French Defence', 'e4 d5':'Scandinavian Defence', 'e4 d6':'Pirc Defence', 'e4 Nf6':'Alekhine Defence', 'd4 f5':'Dutch Defence', 'c4':'English Opening', 'Nf3':'Réti Opening',
   'e4 c5':'Sicilian Defence', 'e4 c5 Nf3':'Sicilian Defence', 'e4 c5 Nf3 d6':'Sicilian Defence', 'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3':'Open Sicilian',
   'd4':'Queen\'s pawn opening', 'd4 d5':'Closed Game', 'd4 d5 c4':'Queen\'s Gambit', 'd4 d5 c4 e6':'Queen\'s Gambit Declined', 'd4 d5 c4 c6':'Slav Defence', 'd4 d5 c4 dxc4':'Queen\'s Gambit Accepted', 'd4 Nf6':'Indian Defence', 'd4 Nf6 c4':'Indian Defence',
   'd4 Nf6 c4 g6':'King\'s Indian or Grünfeld', 'd4 Nf6 c4 g6 Nc3':'King\'s Indian or Grünfeld', 'd4 Nf6 c4 e6':'Nimzo, Queen\'s Indian or QGD',
@@ -5041,8 +5042,8 @@ function prRender() {
     }).join('') + '</div>';
   } else if (!PR.thinking && !mine && PR.side === 'both') x += '<p class="muted">No book moves here. Play on: Stockfish will judge each move.</p>';
   if (h.length) x += '<p class="pmoves">' + list + '</p>';
-  x += '<div class="btns"><button id="prback"' + (h.length ? '' : ' disabled') + '>Back</button>' +  + '<button id="prflip">Flip</button><button id="prreset">Restart</button><button id="prsave"' + (h.length ? '' : ' disabled') + '>Save as my line</button><button id="prx">Close</button></div>';
-  x += '<div class="chips" style="margin-top:6px"><span class="muted">Hints:</span><button id="prhints" aria-pressed="' + !!S.settings.prHints + '">' + (S.settings.prHints ? 'On' : 'Off') + '</button></div>';
+  x += '<div class="btns"><button id="prback"' + (h.length ? '' : ' disabled') + '>Back</button><button id="prflip">Flip</button><button id="prreset">Restart</button><button id="prsave"' + (h.length ? '' : ' disabled') + '>Save as my line</button><button id="prx">Close</button></div>';
+  x += '<div class="chips" style="margin-top:6px"><span class="muted">Hints:</span><button data-hint="1" aria-pressed="' + !!S.settings.prHints + '">On</button><button data-hint="0" aria-pressed="' + !S.settings.prHints + '">Off</button></div>';
   x += '<div class="chips" style="margin-top:6px"><span class="muted">You play:</span>' + [['both', 'Both sides'], ['w', 'White'], ['b', 'Black']].map(([k, n]) => '<button data-pside="' + k + '" aria-pressed="' + (PR.side === k) + '">' + n + '</button>').join('') + '</div>';
   if (PR.saving) x += '<div class="form" style="margin-top:8px"><label>Name <input id="prname" value="' + esc(posName(h)) + '"></label></div><div class="btns"><button class="pri" id="prsw">Save for White</button><button class="pri" id="prsb">Save for Black</button></div>';
   x += '</div>';
@@ -5055,7 +5056,7 @@ function prRender() {
     if (PR.side !== 'both' && PR.chess.turn() !== PR.side && PR.chess.history().length) PR.chess.undo();
     PR.msg = ''; PR.last = null; PR.endSaid = false; board.arrows = []; const hh = PR.chess.history({verbose:true}); board.noAnim = true; board.set(PR.chess, hh[hh.length - 1]); prRender(); prEval();
   });
-  on('prhints', () => { S.settings.prHints = !S.settings.prHints; save(); prRender(); });
+  $('opwork').querySelectorAll('[data-hint]').forEach(b => b.onclick = () => { S.settings.prHints = b.dataset.hint === '1'; save(); prRender(); });
   prAutoHint();
   on('prflip', () => { board.orient = board.orient === 'w' ? 'b' : 'w'; board.render(); });
   on('prreset', () => startPractice({side:PR.side, focus:PR.focus, title:PR.title, cat:PR.cat}));
